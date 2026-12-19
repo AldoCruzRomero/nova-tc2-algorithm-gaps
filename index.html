@@ -857,9 +857,37 @@
             </div>
 
             <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
-              <span class="font-bold font-mono text-rose-800">TCORE-NEW-06 · tc4-runtime + actions + mobile</span>
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-06 · tc4-actions (Redis)</span>
+              <p class="text-rose-900">
+                <strong>Lock Distribuido Redlock de Idempotencia (D-11):</strong> Previene mediciones duplicadas por doble sincronización simultánea (port TECR-1199). *(3 pts)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-07 · tc4-runtime + actions + mobile</span>
               <p class="text-rose-900">
                 <strong>Soporte de Modo Bomberazo (D-08):</strong> Flag <code class="mono text-[11px]">is_urgent_interrupt</code> y bloqueo interactivo en la app móvil ante urgencias. *(5 pts)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-08 · tc4-actions + task-service</span>
+              <p class="text-rose-900">
+                <strong>Ventana de Sincronización Tardía de 72h (D-12):</strong> Acepta paquetes de visitas del fin de semana sin rechazo por ocurrencia expirada. *(5 pts · CRÍTICA)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-09 · tc4-mobile-adapter</span>
+              <p class="text-rose-900">
+                <strong>Mapeo de TaskTypeID a iconName en Bundle Avro:</strong> Traduce DESABASTO, VENTA_CERO y QUIEBRE para evitar el ícono gris <code class="mono text-[11px]">DefaultV1</code> en mobile. *(2 pts)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-10 · Data Platform & Capa Semántica</span>
+              <p class="text-rose-900">
+                <strong>Modelo de Dimensión Canónica Dual y Normalización:</strong> Mapea nombres tc2 vs Nova en la Capa Semántica para no romper Looker/PowerBI ni medidas de OSA/Venta Perdida. *(5 pts · CRÍTICA)*.
               </p>
             </div>
           </div>
@@ -876,14 +904,14 @@
 
       <div class="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Especificaciones y Criterios Gherkin de los 10 Tickets</h2>
-          <p class="text-sm text-slate-500 mt-1">4 Tickets Existentes de TCORE-5156 a Modificar + 6 Nuevos Tickets a Crear</p>
+          <h2 class="text-xl font-bold text-slate-900">Especificaciones y Criterios Gherkin de los 14 Tickets</h2>
+          <p class="text-sm text-slate-500 mt-1">4 Tickets Existentes de TCORE-5156 a Modificar + 10 Nuevos Tickets a Crear</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <button onclick="filterDrafts('all')" id="btn-dr-all" class="draft-filter-btn px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-white">Todos (10)</button>
+          <button onclick="filterDrafts('all')" id="btn-dr-all" class="draft-filter-btn px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-white">Todos (14)</button>
           <button onclick="filterDrafts('MOD')" id="btn-dr-MOD" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Existentes a Modificar (4)</button>
-          <button onclick="filterDrafts('NEW')" id="btn-dr-NEW" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Nuevos a Crear (6)</button>
+          <button onclick="filterDrafts('NEW')" id="btn-dr-NEW" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Nuevos a Crear (10)</button>
         </div>
       </div>
 
@@ -1112,6 +1140,42 @@
         desc: 'Permite recibir y procesar sincronizaciones con fecha retroactiva (hasta 3 días / 72 horas) evitando que respuestas de fin de semana sean descartadas por expiración de ocurrencia.',
         spec: 'En tc4-actions, permitir que la sincronización reciba business_date de hasta 72h atrás. Si la ocurrencia en task-service está cerrada, reabrirla atómicamente o crear ocurrencia tardía para asociar la respuesta en BigQuery.',
         gherkin: 'Given una visita ejecutada el viernes por la tarde en sala sin 4G\nWhen el promotor sincroniza el lunes por la mañana\nThen las respuestas se persisten asociadas al viernes sin error de expiración'
+      },
+      {
+        id: 'TCORE-NEW-08',
+        title: 'Lock Distribuido Redlock para Idempotencia de Respuestas Concurrentes',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Transversal a Todas las Tareas (D-11)',
+        service: 'tc4-actions (Go 1.24 / Redis)',
+        desc: 'Prevenir la duplicación de mediciones en base de datos cuando el usuario pulsa sincronizar repetidamente o se disparan reintentos simultáneos (port de TECR-1199).',
+        spec: 'Implementar Redlock distribuido sobre clave ans:org:store:user:task:item con TTL de 3 segundos. Peticiones simultáneas concurrentes devuelven 200 idempotente sin re-ejecutar inserts.',
+        gherkin: 'Given dos peticiones HTTP de sync concurrentes con los mismos datos\nWhen entran a tc4-actions en el mismo milisegundo\nThen solo una adquiere el lock y no se generan registros duplicados'
+      },
+      {
+        id: 'TCORE-NEW-09',
+        title: 'Mapeo de TaskTypeID a iconName en el Bundle Avro de Algoritmo',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Transversal Mobile (App tc-mobile)',
+        service: 'tc4-mobile-adapter (Node.js 22)',
+        desc: 'Mapear los nuevos TaskTypeIDs de Nova (DESABASTO, VENTA_CERO, QUIEBRE) a los iconNames válidos de IconNames.js en tc-mobile para evitar que caigan al ícono genérico gris DefaultV1.',
+        spec: 'En tc4GetDailyTasksOnCreate, incluir diccionario de traducción: QUIEBRE -> in_stock_v1, DESABASTO -> warning, VENTA_CERO -> warning. Asignar explícitamente en el campo iconName del Avro.',
+        gherkin: 'Given una tarea de DESABASTO generada por el algoritmo\nWhen el mobile-adapter ensambla el bundle Avro\nThen el campo iconName viaja como "warning" y la app renderiza el ícono amarillo'
+      },
+      {
+        id: 'TCORE-NEW-10',
+        title: 'Modelo de Dimensión Canónica Dual y Normalización en Capa Semántica',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Data Platform & BI (BigQuery / Semantic Layer)',
+        service: 'Semantic Layer / BigQuery (dbt / MetricFlow)',
+        desc: 'Unificar las dimensiones de tareas entre tc2 y Nova evitando bifurcación en reportes y colapso de medidas calculadas (OSA y Venta Perdida) para garantizar continuidad histórica.',
+        spec: 'Definir en la capa semántica canonical_task_type con CASE WHEN mapeando INSTOCK y QUIEBRE -> QUIEBRE, AJUSTE_INVENTARIO y DESABASTO -> DESABASTO, VENTA_0 y VENTA_CERO -> VENTA_CERO. Exponer legacy_task_type para contratos externos.',
+        gherkin: 'Given datos históricos de tc2 con INSTOCK y datos nuevos de Nova con QUIEBRE\nWhen se consulta la medida OSA_Rate desglosada por canonical_task_type\nThen se consolidan en una única serie temporal continua sin quiebres'
       }
     ];
 
