@@ -450,6 +450,39 @@
           </div>
         </div>
 
+        <!-- D-12: Sincronización Tardía de 3 Días -->
+        <div class="bg-white rounded-xl border border-purple-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 text-purple-800">D-12 · TRANSVERSAL A TODAS LAS TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Sincronización Tardía (Ventana de 3 Días / 72 Horas)</h3>
+            </div>
+            <span class="text-xs font-bold text-rose-600 font-mono">NUEVO TICKET EN tc4-actions + task-service</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> Retiene respuestas en Realm por 3 días rodantes (<code class="mono">cleanOldAnswerSheet: -3 days</code>) y el watchdog inyecta <code class="mono">try-sync</code> para recuperar mediciones pendientes.<br>
+                <strong>Nova As-Is:</strong> <code class="mono">TCORE-9384</code> expira ocurrencias al cierre del día y descarta cualquier sincronización fuera de fecha.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Pérdida Masiva de Respuestas de Fin de Semana:</strong> Visitas realizadas viernes o sábado en salas sin cobertura que el promotor sincroniza el domingo en su casa o el lunes por la mañana <strong>son rechazadas por ocurrencia expirada</strong>, destruyendo el cumplimiento y perdiendo miles de datos de clientes.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                Permitir a <code class="mono text-[11px]">tc4-actions</code> y <code class="mono text-[11px]">task-service</code> aceptar respuestas retroactivas con ventana de tolerancia de hasta 72 horas, actualizando la ocurrencia y conciliando en BigQuery sin descarte.
+              </p>
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </section>
@@ -1067,6 +1100,18 @@
         desc: 'Bloqueo interactivo en la app móvil cuando entra una alerta crítica urgente, obligando a resolverla antes de habilitar la rutina normal.',
         spec: 'Flag is_urgent_interrupt = true en ExecutionTask. En tc4-actions, estado STORE_INTERRUPTED_BY_URGENCY. En TaskList.tsx, modal bloqueante.',
         gherkin: 'Given una tienda con 10 tareas regulares y 1 urgente de bomberazo\nWhen el usuario abre la visita en el móvil\nThen solo la tarea urgente es ejecutable hasta confirmar su resolución'
+      },
+      {
+        id: 'TCORE-NEW-07',
+        title: 'Ventana de Sincronización Tardía de 72h y Receptor Retroactivo',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Transversal a Todas las Tareas (D-12)',
+        service: 'tc4-actions + tc4-execution-task-service (Go / Python)',
+        desc: 'Permite recibir y procesar sincronizaciones con fecha retroactiva (hasta 3 días / 72 horas) evitando que respuestas de fin de semana sean descartadas por expiración de ocurrencia.',
+        spec: 'En tc4-actions, permitir que la sincronización reciba business_date de hasta 72h atrás. Si la ocurrencia en task-service está cerrada, reabrirla atómicamente o crear ocurrencia tardía para asociar la respuesta en BigQuery.',
+        gherkin: 'Given una visita ejecutada el viernes por la tarde en sala sin 4G\nWhen el promotor sincroniza el lunes por la mañana\nThen las respuestas se persisten asociadas al viernes sin error de expiración'
       }
     ];
 
