@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gap Analysis: Disparidades, Nombres, Traza y Backlog Técnico · tc2 vs. Nova</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+    .gradient-header {
+      background: linear-gradient(135deg, #18181b 0%, #27272a 50%, #09090b 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="gradient-header text-white border-b border-zinc-700/60 shadow-xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Gap Analysis Técnico</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Alcance: 10 Tareas vs. Específicas</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">10 Tickets Jira (4 Mod + 6 Nuevos)</span>
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            Disparidad tc2 vs. Nova: Impacto en Terreno, BI y Mapeo Jira
+          </h1>
+          <p class="text-sm text-slate-300">
+            Diferenciación de alcance (10 tareas vs. específicas), análisis de cambio de nombres en Mobile/BI y asignación de tickets existentes vs. nuevos
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <p class="text-xs text-slate-400">Alcance Estricto</p>
+            <p class="text-xs font-semibold text-emerald-400">100% Algoritmo · Sin Tareas Escaladas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-2 mt-5 border-t border-zinc-800 pt-3 overflow-x-auto text-sm">
+        <button onclick="switchTab('tab-disparidad')" id="btn-tab-disparidad" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors bg-amber-600 text-white">
+          1. Matriz de Disparidad e Impacto (11 Gaps)
+        </button>
+        <button onclick="switchTab('tab-nombres')" id="btn-tab-nombres" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          2. Cambio de Nombres (Mobile & BI)
+        </button>
+        <button onclick="switchTab('tab-traza')" id="btn-tab-traza" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          3. Traza (Transversal vs. Algoritmo)
+        </button>
+        <button onclick="switchTab('tab-mapeo-jira')" id="btn-tab-mapeo-jira" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          4. Mapeo Jira (Existentes vs. Nuevos)
+        </button>
+        <button onclick="switchTab('tab-tareas-borrador')" id="btn-tab-tareas-borrador" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          5. Los 10 Borradores Técnicos
+        </button>
+        <button onclick="switchTab('tab-checklist')" id="btn-tab-checklist" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          6. Checklist Go/No-Go
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: MATRIZ DE DISPARIDAD E IMPACTO -->
+    <!-- ========================================== -->
+    <section id="tab-disparidad" class="tab-content space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>⚡</span> Matriz de Disparidad: Diferencia → Problema en Terreno → Cómo se Resuelve
+        </h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Qué falla en el promotor, el cliente o los datos si Nova se despliega sin resolver estas 11 brechas operativas.
+        </p>
+      </div>
+
+      <!-- Disparity Cards Grid (D-01 to D-11) -->
+      <div class="space-y-4">
+
+        <!-- D-01 -->
+        <div class="bg-white rounded-xl border border-rose-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-100 text-rose-800">D-01 · EXCLUSIVO ALGORITMO · APLICA A LAS 10 TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Exclusión de Tiendas con Visitas en Curso</h3>
+            </div>
+            <span class="text-xs font-bold text-rose-600 font-mono">NUEVO TICKET + TCORE-9395</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> <code class="mono">excluir_locales_vistados()</code> purga del lote matutino o diurno a cualquier local donde el promotor ya inició ruta, afectando a <strong>las 10 tareas de algoritmo</strong>.<br>
+                <strong>Nova As-Is:</strong> <code class="mono">algorithm-service</code> procesa el Parquet y re-entrega a todas las tiendas sin consultar si hay visita en curso.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Pérdida de Trabajo en Góndola:</strong> El promotor lleva 40 min respondiendo productos. Entra una corrida diurna de Temporal y el bundle se actualiza en segundo plano, <strong>borrándole las respuestas no sincronizadas</strong>.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                <code class="mono text-[11px]">tc4-actions</code> expone <code class="mono text-[11px]">GetActiveStoreVisits</code>. Antes de registrar el lote, <code class="mono text-[11px]">algorithm-service</code> purga las tiendas activas preservando el bundle del promotor intacto.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-02 -->
+        <div class="bg-white rounded-xl border border-purple-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 text-purple-800">D-02 · TRANSVERSAL A TODAS LAS TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Check-in Offline en Salas Blindadas (Doble Canal Avro)</h3>
+            </div>
+            <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-actions</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> Si el check-in online falla por falta de señal, la app empaqueta <code class="mono">checkInOutData</code> en el bundle Avro y el servidor lo regulariza.<br>
+                <strong>Nova As-Is:</strong> Asume que el check-in ocurre siempre en tiempo real vía HTTP a Cloud Run.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Ausentismo Falso y Descuentos:</strong> En sótanos sin señal (Líder, Walmart, Chedraui), el check-in online falla. El promotor trabaja 2 horas pero <strong>la visita figura como no asistida</strong>. RRHH le descuenta el día y el supervisor reclama.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                <code class="mono text-[11px]">tc4-actions</code> deserializa <code class="mono text-[11px]">checkInOutData</code> del bundle Avro y emite <code class="mono text-[11px]">iam.attendance.offline_reconciled</code> retroactivo con los timestamps reales.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-03 -->
+        <div class="bg-white rounded-xl border border-rose-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-100 text-rose-800">D-03 · EXCLUSIVO ALGORITMO · APLICA A LAS 10 TAREAS (CORTE GLOBAL)</span>
+              <h3 class="font-bold text-slate-900 text-sm">Poda de Topes para Canal Conveniencia / Formato Pequeño</h3>
+            </div>
+            <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9394</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> <code class="mono">get_tareas_proximidad_local()</code> suma las alertas de <strong>los 10 tipos de algoritmo</strong> y poda a un tope estricto de 6-8 SKUs para visitas de 15 minutos.<br>
+                <strong>Nova As-Is:</strong> <code class="mono">ApplyPolicy</code> maneja un tope plano (ej. 30 o 50 alertas) igual para un hipermercado que para un local pequeño.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Colapso de Cumplimiento:</strong> En locales pequeños de 1 pasillo, el promotor recibe 40 alertas. Como su visita dura 15 minutos, <strong>el cumplimiento cae al 20%</strong> y las marcas reclaman que el personal no está trabajando.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                En <code class="mono text-[11px]">ApplyPolicy</code>, capturar <code class="mono text-[11px]">channel_type == CONVENIENCE</code> y aplicar límite reducido (<code class="mono text-[11px]">channel_limits: { CONVENIENCE: 8 }</code>) priorizado por score.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-04 -->
+        <div class="bg-white rounded-xl border border-rose-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-100 text-amber-800">D-04 · EXCLUSIVO ALGORITMO · ESPECÍFICO: 'presencia' y 'presencia2'</span>
+              <h3 class="font-bold text-slate-900 text-sm">Supresión de Presencia por Colisión con Promociones Activas</h3>
+            </div>
+            <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9394</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> <code class="mono">ACTIVAR_PRIORIZACION_TAREAS</code> suprime específicamente la tarea de <strong>Presencia</strong> (y Presencia 2) si el mismo SKU tiene una Promoción pactada activa en el día.<br>
+                <strong>Nova As-Is:</strong> No cruza tareas humanas con algoritmo; genera ambas de forma ciega.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Cuestionarios Duplicados y Fricción:</strong> El promotor ve dos tareas separadas para el mismo SKU: una le pregunta *"¿Está presente?"* y otra *"¿Está la promo?"*. Responde una y omite la otra, generando métricas incongruentes en BI.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                En <code class="mono text-[11px]">algorithm-service</code>, consultar gRPC a <code class="mono text-[11px]">task-service</code> por promociones vigentes y descartar la presencia coincidente (<code class="mono text-[11px]">REJECTED_PROMO_COLLISION</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-05 -->
+        <div class="bg-white rounded-xl border border-purple-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 text-purple-800">D-05 · TRANSVERSAL A TODAS LAS TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Auto-reparación de Coordenadas Geográficas (fix_georeferencia)</h3>
+            </div>
+            <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-actions</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> <code class="mono">fix_georeferencia()</code> rescata las coordenadas de las respuestas hijas si el chip GPS no fijó posición al inicio.<br>
+                <strong>Nova As-Is:</strong> Si la cabecera llega con latitud/longitud en cero, descarta la ubicación o marca error.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Rechazo por Falso Fraude:</strong> En Android en salas techadas, el GPS tarda 1-2 minutos en calibrar. Cientos de visitas entran en `(0.0, 0.0)` y **son marcadas como fuera de geocerca**, invalidando la auditoría de campo.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                En <code class="mono text-[11px]">tc4-actions</code>, si <code class="mono text-[11px]">visit_lat == 0</code>, escanear las mediciones hijas, tomar la primera coordenada válida y reescribir la cabecera antes de persistir.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-06 -->
+        <div class="bg-white rounded-xl border border-rose-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-100 text-amber-800">D-06 · EXCLUSIVO ALGORITMO · ESPECÍFICO: ÚNICAMENTE 'presencia'</span>
+              <h3 class="font-bold text-slate-900 text-sm">Inyección de Overrides de Presencia Mandatoria por Maestra</h3>
+            </div>
+            <span class="text-xs font-bold text-rose-600 font-mono">NUEVO TICKET EN algorithm-service</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> Inyecta productos marcados con override en la maestra (<code class="mono">HashProductoLocal2</code>), generando únicamente tareas de <strong>Presencia</strong> forzadas.<br>
+                <strong>Nova As-Is:</strong> Ingiere exclusivamente las filas presentes en el archivo Parquet de Data.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Incumplimiento de Contratos de Lanzamiento:</strong> En lanzamientos clave, las marcas pagan auditoría obligatoria en el 100% de tiendas. Como el SKU no tiene venta histórica, el modelo no lo alerta y **Nova no genera la tarea**.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                Consultar gRPC a <code class="mono text-[11px]">configuration-service</code> por overrides de presencia e inyectar filas sintéticas con score máximo antes de evaluar la política.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-07 -->
+        <div class="bg-white rounded-xl border border-purple-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 text-purple-800">D-07 · TRANSVERSAL A TODAS LAS TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Timezone IANA Local por País a las 03:00 en Temporal</h3>
+            </div>
+            <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9385</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> Los crones se ejecutan a las 03:00 de la madrugada local de cada país de forma independiente.<br>
+                <strong>Nova As-Is:</strong> <code class="mono">tc4-runtime</code> tenía programado el inicio a las 05:00 UTC fijas.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Tareas Vencidas en Mano del Promotor:</strong> En México (UTC-6), 05:00 UTC son las 11:00 PM del día previo. Las tareas aparecen de noche y **expiran a las 17:00 horas**, desapareciendo de la app en plena jornada laboral.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                Programar <code class="mono text-[11px]">DailyDeliveryWorkflow</code> calculando las 03:00 en la zona IANA del cliente (<code class="mono text-[11px]">America/Mexico_City</code>, <code class="mono text-[11px]">America/Santiago</code>, <code class="mono text-[11px]">America/Bogota</code>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-08 -->
+        <div class="bg-white rounded-xl border border-purple-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 text-purple-800">D-08 · TRANSVERSAL A TODAS LAS TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Modo Bomberazo (Interrupción por Tarea Urgente)</h3>
+            </div>
+            <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN runtime + mobile</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> Si hay una alerta crítica urgente, <code class="mono">entrega_bomberazo</code> suspende la visibilidad general hasta que el promotor resuelva la contingencia.<br>
+                <strong>Nova As-Is:</strong> Todas las tareas tienen el mismo peso visual en la lista.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Urgencias Desatendidas:</strong> Una alerta crítica de quiebre o riesgo de producto vencido se pierde en medio de 30 tareas regulares sin ser priorizada.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                Flag <code class="mono text-[11px]">is_urgent_interrupt</code> en la ocurrencia y modal interactivo bloqueante en <code class="mono text-[11px]">TaskList.tsx</code> de la app móvil.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-09 -->
+        <div class="bg-white rounded-xl border border-rose-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-rose-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-100 text-rose-800">D-09 · EXCLUSIVO ALGORITMO · APLICA A LAS 10 TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Chunking y Paginación gRPC de Catálogo (> 4 MB)</h3>
+            </div>
+            <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9398</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> Corre contra PostgreSQL local sin límites RPC. Enriquece las 10 tareas en una sola query SQL.<br>
+                <strong>Nova As-Is:</strong> <code class="mono">GetCatalogDetails</code> en una sola llamada batch supera los 4 MB de gRPC en clientes masivos (+190k códigos).
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Pipeline Abortado:</strong> La ingesta falla con error <code class="mono">ResourceExhausted</code> y toda la cadena se queda con 0 tareas ese día.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                Particionamiento en bloques de 10.000 códigos con worker pool concurrente en <code class="mono text-[11px]">algorithm-service</code> sin desbordar el búfer RPC.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-10 -->
+        <div class="bg-white rounded-xl border border-purple-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 text-purple-800">D-10 · TRANSVERSAL A TODAS LAS TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Orden Físico de Muebles de Tienda (Layout en Mobile)</h3>
+            </div>
+            <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-mobile-adapter</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> <code class="mono">punto_contacto.orden</code> alinea las tareas al recorrido físico de entrada → pasillos → cajas.<br>
+                <strong>Nova As-Is:</strong> Ordena por score puro o aleatorio, desordenando la lista en pantalla.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Incursión Caótica:</strong> El promotor camina en zigzag de un extremo a otro del supermercado, aumentando tiempos muertos de traslado y reduciendo efectividad.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                Cruzar categorías con layout de muebles (<code class="mono text-[11px]">store_furniture_layout</code>) al generar el bundle Avro en el mobile adapter.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- D-11 -->
+        <div class="bg-white rounded-xl border border-purple-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-purple-100 text-purple-800">D-11 · TRANSVERSAL A TODAS LAS TAREAS</span>
+              <h3 class="font-bold text-slate-900 text-sm">Advisory Lock de Concurrencia para Idempotencia de Respuestas</h3>
+            </div>
+            <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-actions</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
+              <p class="text-slate-600 leading-relaxed">
+                <strong>tc2:</strong> Serializa doble sync con <code class="mono">pg_advisory_xact_lock</code> (TECR-1199).<br>
+                <strong>Nova As-Is:</strong> No previene carreras simultáneas a nivel de base de datos en peticiones concurrentes.
+              </p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">2. El Problema en Producción</span>
+              <p class="leading-relaxed">
+                <strong>Duplicación de Mediciones:</strong> Doble pulsación simultánea de sincronización por el promotor crea dos respuestas idénticas en base de datos.
+              </p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">3. Cómo se Resuelve</span>
+              <p class="leading-relaxed">
+                Lock distribuido Redis (<code class="mono text-[11px]">Redlock</code>) sobre clave transaccional con TTL de 3s en la capa de persistencia de respuestas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: CAMBIO DE NOMBRES (MOBILE & BI) -->
+    <!-- ========================================== -->
+    <section id="tab-nombres" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>🏷️</span> Disparidad en Nombres de Tareas: Incidencia en Mobile y en BI
+        </h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Análisis de la mutación de strings entre el Datalake, las constantes de tc2 y los nuevos TaskTypeID de Nova
+        </p>
+      </div>
+
+      <!-- Table of Name Mappings -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-3.5 border-b border-slate-200 bg-slate-50/50 flex items-center justify-between">
+          <span class="font-bold text-slate-900 text-xs">Mapeo Canónico de las 10 Tareas de Algoritmo</span>
+          <span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">5 Tareas con Nombre Alterado</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600">
+            <thead class="bg-slate-100/75 text-[11px] uppercase font-semibold text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Código Parquet (Datalake)</th>
+                <th class="py-3 px-4">Constante tc2 (PostgreSQL & BI)</th>
+                <th class="py-3 px-4">TaskTypeID Nova (TCORE-9396)</th>
+                <th class="py-3 px-4 text-center">¿Hay Cambio?</th>
+                <th class="py-3 px-4">Impacto Operativo</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-mono text-[11px]">
+              <tr class="bg-amber-50/40">
+                <td class="py-2.5 px-4 font-bold text-slate-400">01</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">venta0</td>
+                <td class="py-2.5 px-4 font-bold text-indigo-700">VENTA_0</td>
+                <td class="py-2.5 px-4 font-bold text-amber-700">VENTA_CERO</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">⚠️ SÍ</span></td>
+                <td class="py-2.5 px-4 font-sans text-rose-700 font-semibold">Dashboards Looker de venta perdida marcan $0</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="py-2.5 px-4 font-bold text-slate-400">02</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">quiebre</td>
+                <td class="py-2.5 px-4 font-bold text-indigo-700">INSTOCK</td>
+                <td class="py-2.5 px-4 font-bold text-amber-700">QUIEBRE</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">⚠️ SÍ</span></td>
+                <td class="py-2.5 px-4 font-sans text-rose-700 font-semibold">Filtros WHERE tipo = 'INSTOCK' devuelven 0 filas en OSA</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="py-2.5 px-4 font-bold text-slate-400">03</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">inv_des</td>
+                <td class="py-2.5 px-4 font-bold text-indigo-700">AJUSTE_INVENTARIO</td>
+                <td class="py-2.5 px-4 font-bold text-amber-700">DESABASTO</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">⚠️ SÍ</span></td>
+                <td class="py-2.5 px-4 font-sans text-rose-700 font-semibold">Reportes de desajuste y merma quedan vacíos</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="py-2.5 px-4 font-bold text-slate-400">04</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">presencia2</td>
+                <td class="py-2.5 px-4 font-bold text-indigo-700">PRESENCIA2</td>
+                <td class="py-2.5 px-4 font-bold text-amber-700">PRESENCIA_2</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">⚠️ SÍ</span></td>
+                <td class="py-2.5 px-4 font-sans text-amber-800">Incompatibilidad en agrupadores SQL (guión bajo)</td>
+              </tr>
+              <tr class="bg-amber-50/40">
+                <td class="py-2.5 px-4 font-bold text-slate-400">05</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">sell_in_presencia</td>
+                <td class="py-2.5 px-4 font-bold text-indigo-700">SELL_IN</td>
+                <td class="py-2.5 px-4 font-bold text-amber-700">SELL_IN_PRESENCIA</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">⚠️ SÍ</span></td>
+                <td class="py-2.5 px-4 font-sans text-amber-800">Ruptura de series históricas de auditoría preventa</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-400">06</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">inv_exc</td>
+                <td class="py-2.5 px-4 text-slate-700">EXCESO_INVENTARIO</td>
+                <td class="py-2.5 px-4 text-slate-700">EXCESO_INVENTARIO</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">NO</span></td>
+                <td class="py-2.5 px-4 font-sans text-emerald-700">Compatible</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-400">07</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">venta_lenta</td>
+                <td class="py-2.5 px-4 text-slate-700">VENTA_LENTA</td>
+                <td class="py-2.5 px-4 text-slate-700">VENTA_LENTA</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">NO</span></td>
+                <td class="py-2.5 px-4 font-sans text-emerald-700">Compatible</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-400">08</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">presencia</td>
+                <td class="py-2.5 px-4 text-slate-700">PRESENCIA</td>
+                <td class="py-2.5 px-4 text-slate-700">PRESENCIA</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">NO</span></td>
+                <td class="py-2.5 px-4 font-sans text-emerald-700">Compatible</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-400">09</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">prox_agotar</td>
+                <td class="py-2.5 px-4 text-slate-700">PROXIMO_AGOTAR</td>
+                <td class="py-2.5 px-4 text-slate-700">PROXIMO_AGOTAR</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">NO</span></td>
+                <td class="py-2.5 px-4 font-sans text-emerald-700">Compatible</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 px-4 font-bold text-slate-400">10</td>
+                <td class="py-2.5 px-4 font-bold text-slate-800">quiebre_negativo</td>
+                <td class="py-2.5 px-4 text-slate-700">QUIEBRE_NEGATIVO</td>
+                <td class="py-2.5 px-4 text-slate-700">QUIEBRE_NEGATIVO</td>
+                <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">NO</span></td>
+                <td class="py-2.5 px-4 font-sans text-emerald-700">Compatible</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Impact Analysis: Mobile vs BI -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Impact in Mobile -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 border-b border-slate-100 pb-2 text-indigo-700">
+            <span class="text-lg">📱</span>
+            <h3 class="font-bold text-slate-900 text-sm">Incidencia en la App Móvil (tc-mobile)</h3>
+          </div>
+          <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <li>
+              <strong>Título en Pantalla (taskTitle):</strong> <span class="text-emerald-700 font-bold">Sin problema.</span> El texto visual se lee de <code class="mono">TaskTypeTemplate.name</code> (ej. "Venta Cero", "Quiebre").
+            </li>
+            <li>
+              <strong>Íconos de Tarea (iconName):</strong> <span class="text-rose-700 font-bold">Riesgo Alto.</span> La app mapea los íconos leyendo un catálogo fijo en <code class="mono">IconNames.js</code> (<code class="mono">in_stock_v1</code>, <code class="mono">warning</code>). Si <code class="mono">tc4-mobile-adapter</code> entrega el TaskTypeID en crudo (<code class="mono">DESABASTO</code> o <code class="mono">VENTA_CERO</code>) sin traducirlo, la app cae al ícono genérico gris <code class="mono">Theme.Icons.DefaultV1</code>, perdiendo la distinción visual en la lista.
+            </li>
+            <li>
+              <strong>Telemetría:</strong> Eventos como <code class="mono">NAVIGATION_TASK_FORM_SELECTED</code> reportan el tipo. Al cambiar el string, las métricas de uso en Datadog/Mixpanel sufrirán una ruptura de serie.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Impact in Semantic Layer -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center gap-2 border-b border-slate-100 pb-2 text-purple-700">
+            <span class="text-lg">📊</span>
+            <h3 class="font-bold text-slate-900 text-sm">Incidencia en la Capa Semántica (Semantic Layer en Nova)</h3>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            En Nova no se consumirán tablas crudas directamente en Looker, sino a través de una <strong>Capa Semántica</strong>. <strong>¿Choca el cambio de nombres ahí? SÍ, y de forma determinante:</strong>
+          </p>
+          <ul class="text-xs text-slate-600 space-y-2 leading-relaxed">
+            <li>
+              <strong>1. Bifurcación de Dimensiones Categóricas:</strong> Si la dimensión <code class="mono text-[11px]">task_type</code> lee el campo físico sin normalizar, aparecerán <strong>dos valores distintos para el mismo concepto</strong> (<code class="mono text-[11px]">INSTOCK</code> de tc2 y <code class="mono text-[11px]">QUIEBRE</code> de Nova; <code class="mono text-[11px]">AJUSTE_INVENTARIO</code> y <code class="mono text-[11px]">DESABASTO</code>), duplicando filas en todos los desgloses analíticos.
+            </li>
+            <li>
+              <strong>2. Quiebre de Medidas Calculadas (Measures con filtros):</strong> Métricas como <code class="mono text-[11px]">OSA_Rate</code> o <code class="mono text-[11px]">Lost_Sales_Amount</code> filtran internamente por strings:
+              <pre class="bg-slate-900 text-amber-300 p-2 rounded mono text-[10px] mt-1">measures:
+  - name: stockout_count
+    filters: [task_type: 'INSTOCK']  # A partir del corte Nova, sumará 0!
+  - name: estimated_lost_sales
+    filters: [task_type: 'VENTA_0']  # Dejará de sumar cuando Nova envíe VENTA_CERO!</pre>
+              Si el filtro de la medida no incluye ambos nombres, <strong>los datos nuevos o los históricos sumarán cero</strong>.
+            </li>
+            <li>
+              <strong>3. Solución en la Capa Semántica:</strong> En el modelo semántico (cubo/dbt), definir una <strong>dimensión canónica normalizada</strong>:
+              <pre class="bg-slate-900 text-emerald-400 p-2 rounded mono text-[10px] mt-1">CASE WHEN task_type IN ('INSTOCK', 'QUIEBRE') THEN 'QUIEBRE'
+     WHEN task_type IN ('AJUSTE_INVENTARIO', 'DESABASTO') THEN 'DESABASTO'
+     WHEN task_type IN ('VENTA_0', 'VENTA_CERO') THEN 'VENTA_CERO'
+     ELSE task_type END AS canonical_task_type</pre>
+              Y exponer <code class="mono text-[11px]">legacy_task_type</code> para clientes que consuman APIs externas con contratos de tc2.
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: TRAZA (TRANSVERSAL VS ALGORITMO) -->
+    <!-- ========================================== -->
+    <section id="tab-traza" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">Distinción de Traza de Flujo: Transversal vs. Exclusiva de Algoritmo</h2>
+        <p class="text-sm text-slate-500 mt-1">Identificación clara de qué componentes pertenecen al pipeline de Machine Learning y cuáles aplican a todas las tareas de la plataforma</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Traza Exclusiva Algoritmo -->
+        <div class="bg-white rounded-xl border border-indigo-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 border-b border-indigo-100 pb-3 text-indigo-700">
+            <span class="text-xl">🤖</span>
+            <h3 class="font-bold text-base">Traza Exclusiva de Algoritmo (ML & Ingesta Batch)</h3>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Aplica <strong>únicamente</strong> al procesamiento masivo diario generado por los modelos matemáticos de Machine Learning:
+          </p>
+
+          <ul class="text-xs text-slate-700 space-y-2.5">
+            <li class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">
+              <strong>1. Disparo de Ingesta:</strong> Datalake GCS emite <code class="mono text-[11px]">OBJECT_FINALIZE</code> vía Pub/Sub al terminar de escribir <code class="mono text-[11px]">gs://teamcore_{tenant}/tarea/cadena=.../</code>.
+            </li>
+            <li class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">
+              <strong>2. Evaluación ApplyPolicy:</strong> Función pura que evalúa topes de alertas, exclusión de tiendas visitadas (10 tareas), poda de conveniencia (10 tareas) y supresión de presencia ante promociones.
+            </li>
+            <li class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">
+              <strong>3. Overrides de Maestra:</strong> Inyección de presencia obligatoria desde catálogo (<code class="mono text-[11px]">HashProductoLocal2</code>).
+            </li>
+            <li class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">
+              <strong>4. Lotes Atómicos Sellados:</strong> gRPC <code class="mono text-[11px]">OpenBatch</code> → <code class="mono text-[11px]">RegisterGeneratedTasks</code> → <code class="mono text-[11px]">SealBatch</code> con evento <code class="mono text-[11px]">task.batch-sealed</code>.
+            </li>
+            <li class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">
+              <strong>5. Modo Sombra (D8):</strong> Estado <code class="mono text-[11px]">SHADOW</code> vs <code class="mono text-[11px]">ACTIVE</code> con paridad ≥ 99,5% certificada antes del corte.
+            </li>
+            <li class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">
+              <strong>6. Cierre Analítico en BigQuery (D7):</strong> Decisiones del algoritmo unibles por <code class="mono text-[11px]">(item_id, batch_id)</code> para reentrenamiento de ML.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Traza Transversal -->
+        <div class="bg-white rounded-xl border border-purple-200 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 border-b border-purple-100 pb-3 text-purple-700">
+            <span class="text-xl">🌐</span>
+            <h3 class="font-bold text-base">Traza Transversal a Todas las Tareas (Humanas y Algoritmo)</h3>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Aplica a <strong>todas las tareas</strong> que se ejecutan en sala, independientemente de su origen:
+          </p>
+
+          <ul class="text-xs text-slate-700 space-y-2.5">
+            <li class="p-2.5 bg-purple-50/50 rounded-lg border border-purple-100">
+              <strong>1. Orquestación Temporal:</strong> <code class="mono text-[11px]">DailyDeliveryWorkflow</code> programado a las 03:00 locales según la zona IANA de la organización.
+            </li>
+            <li class="p-2.5 bg-purple-50/50 rounded-lg border border-purple-100">
+              <strong>2. Empaquetado en Bundle Avro:</strong> Generación por local y día, compresión Avro y persistencia offline en Realm en <code class="mono text-[11px]">tc-mobile</code>.
+            </li>
+            <li class="p-2.5 bg-purple-50/50 rounded-lg border border-purple-100">
+              <strong>3. Recorrido Físico de Muebles:</strong> Ordenamiento por layout de tienda (<code class="mono text-[11px]">store_furniture_layout</code>) en la app móvil.
+            </li>
+            <li class="p-2.5 bg-purple-50/50 rounded-lg border border-purple-100">
+              <strong>4. Check-in Offline (Doble Canal):</strong> Respaldo en bloque <code class="mono text-[11px]">checkInOutData</code> dentro del paquete Avro de sincronización.
+            </li>
+            <li class="p-2.5 bg-purple-50/50 rounded-lg border border-purple-100">
+              <strong>5. Auto-reparación de Coordenadas:</strong> Heurística <code class="mono text-[11px]">fix_georeferencia</code> para rescatar lat/lon en 0/None desde mediciones hijas.
+            </li>
+            <li class="p-2.5 bg-purple-50/50 rounded-lg border border-purple-100">
+              <strong>6. Advisory Lock Transaccional:</strong> Lock distribuido en backend para evitar duplicados por doble sync simultáneo (TECR-1199).
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: MAPEO JIRA (EXISTENTES VS NUEVOS) -->
+    <!-- ========================================== -->
+    <section id="tab-mapeo-jira" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">Mapeo a Tickets Jira: Existentes a Enriquecer vs. Nuevos a Crear</h2>
+        <p class="text-sm text-slate-500 mt-1">Cómo ordenar el trabajo dentro de la épica <strong>TCORE-5156</strong> sin duplicar esfuerzos</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Tickets Existentes a Enriquecer -->
+        <div class="bg-white p-6 rounded-xl border border-emerald-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
+            <h3 class="font-bold text-emerald-900 text-sm flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span> Tickets Existentes en TCORE-5156 a Modificar
+            </h3>
+            <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800">4 Tickets</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold font-mono text-indigo-700">TCORE-9394 (algorithm-service)</span>
+                <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded font-mono">ApplyPolicy</span>
+              </div>
+              <p class="text-slate-600">
+                <strong>Qué sumarle:</strong> Incorporar la regla de <strong>Poda para Canal Conveniencia (D-03 · 10 tareas)</strong> y la <strong>Supresión por Colisión con Promociones Activas (D-04 · presencia)</strong>.
+              </p>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold font-mono text-indigo-700">TCORE-9395 (algorithm-service)</span>
+                <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded font-mono">Disparo Pub/Sub</span>
+              </div>
+              <p class="text-slate-600">
+                <strong>Qué sumarle:</strong> Incorporar el filtro de <strong>Exclusión de Tiendas Visitadas en el Día (D-01 · 10 tareas)</strong> antes de invocar la generación del lote.
+              </p>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold font-mono text-indigo-700">TCORE-9398 (algorithm-service)</span>
+                <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded font-mono">Piso Operativo</span>
+              </div>
+              <p class="text-slate-600">
+                <strong>Qué sumarle:</strong> Asegurar que el <strong>Chunking de Catálogo (D-09 · 10 tareas)</strong> aplique en bloques de 10.000 códigos sobre la llamada unaria de <code class="mono text-[11px]">GetCatalogDetails</code>.
+              </p>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold font-mono text-indigo-700">TCORE-9385 (tc4-runtime)</span>
+                <span class="text-[10px] bg-slate-200 px-1.5 py-0.5 rounded font-mono">DailyDelivery</span>
+              </div>
+              <p class="text-slate-600">
+                <strong>Qué sumarle:</strong> Garantizar que el Schedule de las 03:00 utilice el <strong>Timezone IANA de la Organización (D-07)</strong> y no UTC rígido, coordinado con <code class="mono text-[11px]">TCORE-9380</code> en actions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nuevos Tickets a Crear -->
+        <div class="bg-white p-6 rounded-xl border border-rose-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-rose-100 pb-3">
+            <h3 class="font-bold text-rose-900 text-sm flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span> Nuevos Tickets a Crear en TCORE (Vacíos en Jira)
+            </h3>
+            <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-800">6 Tickets Nuevos</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-01 · tc4-actions</span>
+              <p class="text-rose-900">
+                <strong>Endpoint gRPC GetActiveStoreVisits:</strong> Expone la lista de tiendas con actividad para habilitar la exclusión de D-01 (10 tareas). *(3 pts)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-02 · algorithm-service</span>
+              <p class="text-rose-900">
+                <strong>Inyección de Overrides de Presencia desde Catálogo (D-06):</strong> Inyecta presencia forzada con score máximo para la tarea 'presencia'. *(3 pts)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-03 · tc4-actions</span>
+              <p class="text-rose-900">
+                <strong>Reconciliación de Check-in Offline desde Avro (D-02):</strong> Deserializa <code class="mono text-[11px]">checkInOutData</code> y emite asistencia retroactiva transversal. *(5 pts · CRÍTICA)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-04 · tc4-actions</span>
+              <p class="text-rose-900">
+                <strong>Auto-reparación de Coordenadas fix_georeferencia (D-05):</strong> Rescata lat/lon en 0 desde las mediciones de productos internos. *(2 pts)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-05 · tc4-mobile-adapter</span>
+              <p class="text-rose-900">
+                <strong>Ordenamiento por Recorrido Físico de Muebles (D-10):</strong> Cruza categorías con <code class="mono text-[11px]">store_furniture_layout</code> en el bundle Avro. *(3 pts)*.
+              </p>
+            </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-06 · tc4-runtime + actions + mobile</span>
+              <p class="text-rose-900">
+                <strong>Soporte de Modo Bomberazo (D-08):</strong> Flag <code class="mono text-[11px]">is_urgent_interrupt</code> y bloqueo interactivo en la app móvil ante urgencias. *(5 pts)*.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: BORRADORES TÉCNICOS -->
+    <!-- ========================================== -->
+    <section id="tab-tareas-borrador" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Especificaciones y Criterios Gherkin de los 10 Tickets</h2>
+          <p class="text-sm text-slate-500 mt-1">4 Tickets Existentes de TCORE-5156 a Modificar + 6 Nuevos Tickets a Crear</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button onclick="filterDrafts('all')" id="btn-dr-all" class="draft-filter-btn px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-white">Todos (10)</button>
+          <button onclick="filterDrafts('MOD')" id="btn-dr-MOD" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Existentes a Modificar (4)</button>
+          <button onclick="filterDrafts('NEW')" id="btn-dr-NEW" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Nuevos a Crear (6)</button>
+        </div>
+      </div>
+
+      <div class="space-y-4" id="tech-drafts-container"></div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: CHECKLIST GO/NO-GO -->
+    <!-- ========================================== -->
+    <section id="tab-checklist" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">Checklist de Certificación de Corte (Go / No-Go)</h2>
+        <p class="text-sm text-slate-500 mt-1">Criterios no negociables antes de pasar cualquier tenant a modo ACTIVE en Nova</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div class="space-y-3 text-xs text-slate-700">
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 bg-slate-50/50">
+            <input type="checkbox" checked disabled class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
+            <div>
+              <span class="font-bold text-slate-900 block">1. Lotes Atómicos Sellados (D1 implementado):</span>
+              <span class="text-slate-500">Garantizar que no haya emisión directa a NATS por fila y que la app móvil solo consuma lotes en estado SEALED.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-slate-200 bg-slate-50/50">
+            <input type="checkbox" checked disabled class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500">
+            <div>
+              <span class="font-bold text-slate-900 block">2. Paridad en Modo Sombra ≥ 99,5% (D8 verificado):</span>
+              <span class="text-slate-500">El cliente debe correr al menos 7 días consecutivos en SHADOW con conciliación BigQuery contra tc2 sin desvíos mayores a 0,5%.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-rose-200 bg-rose-50/30">
+            <input type="checkbox" class="mt-0.5 rounded text-rose-600 focus:ring-rose-500">
+            <div>
+              <span class="font-bold text-rose-900 block">3. Protección contra Sobreescritura de Visitas (D-01 / TCORE-9395):</span>
+              <span class="text-rose-700">Comprobado que una entrega diurna de algoritmo no elimina ni altera el bundle de un promotor con check-in en curso (aplica a las 10 tareas).</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-rose-200 bg-rose-50/30">
+            <input type="checkbox" class="mt-0.5 rounded text-rose-600 focus:ring-rose-500">
+            <div>
+              <span class="font-bold text-rose-900 block">4. Reconciliación de Check-in Offline (D-02 / TCORE-NEW-03):</span>
+              <span class="text-rose-700">Prueba de campo certificada en sala sin señal: el check-in empaquetado en el Avro se procesa exitosamente al sincronizar.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-rose-200 bg-rose-50/30">
+            <input type="checkbox" class="mt-0.5 rounded text-rose-600 focus:ring-rose-500">
+            <div>
+              <span class="font-bold text-rose-900 block">5. Validación de Horarios Locales (D-07 / TCORE-9385):</span>
+              <span class="text-rose-700">Confirmado que el DailyDeliveryWorkflow ejecuta exactamente a las 03:00 en la zona IANA del cliente (no a las 05:00 UTC).</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-rose-200 bg-rose-50/30">
+            <input type="checkbox" class="mt-0.5 rounded text-rose-600 focus:ring-rose-500">
+            <div>
+              <span class="font-bold text-rose-900 block">6. Inyección de Overrides de Presencia (D-06 / TCORE-NEW-02):</span>
+              <span class="text-rose-700">Comprobar que productos sin venta histórica pero marcados en la maestra reciben tarea obligatoria para la tarea de 'presencia'.</span>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3 rounded-lg border border-rose-200 bg-rose-50/30">
+            <input type="checkbox" class="mt-0.5 rounded text-rose-600 focus:ring-rose-500">
+            <div>
+              <span class="font-bold text-rose-900 block">7. Compatibilidad de Nombres en BigQuery:</span>
+              <span class="text-rose-700">Comprobar que BigQuery mantenga la columna dual o vista de traducción (INSTOCK, AJUSTE_INVENTARIO, VENTA_0) para no quebrar Looker.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Interactive Scripts & Data -->
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-600', 'text-white');
+        btn.classList.add('text-slate-300');
+      });
+
+      document.getElementById(tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('text-slate-300');
+      activeBtn.classList.add('bg-amber-600', 'text-white');
+    }
+
+    const allTickets = [
+      {
+        id: 'TCORE-9394',
+        title: 'Política de Algoritmo y ApplyPolicy: Poda Conveniencia y Colisión Promos',
+        category: 'MOD',
+        catLabel: 'MODIFICAR EXISTENTE',
+        catClass: 'bg-emerald-100 text-emerald-800',
+        scope: 'Exclusivo Algoritmo (D-03 10 tareas + D-04 presencia)',
+        service: 'tc4-execution-algorithm-service (Go 1.24)',
+        desc: 'Enriquecer el ticket TCORE-9394 para que ApplyPolicy aplique el límite reducido de alertas en formato conveniencia (D-03 sobre las 10 tareas) y suprima la alerta de presencia si el SKU tiene promoción humana activa ese día (D-04).',
+        spec: 'En domain/policy.go, evaluar channel_type == CONVENIENCE aplicando channel_limits. Consultar gRPC a task-service por promociones activas y descartar filas de presencia coincidentes con REJECTED_PROMO_COLLISION.',
+        gherkin: 'Given un local CONVENIENCE con 25 alertas y una promoción activa en SKU 5544\nWhen corre ApplyPolicy\nThen corta a 8 alertas y el SKU 5544 se descarta de presencia por colisión'
+      },
+      {
+        id: 'TCORE-9395',
+        title: 'Disparo Pub/Sub: Exclusión de Tiendas con Visitas en Curso',
+        category: 'MOD',
+        catLabel: 'MODIFICAR EXISTENTE',
+        catClass: 'bg-emerald-100 text-emerald-800',
+        scope: 'Exclusivo Algoritmo (D-01 · Aplica a las 10 tareas)',
+        service: 'tc4-execution-algorithm-service (Go 1.24)',
+        desc: 'Enriquecer TCORE-9395 para que, antes de generar el lote de tareas de una cadena, consulte las tiendas con actividad y purgue las tiendas activas para no borrarle el bundle en curso al promotor.',
+        spec: 'Invocar gRPC GetActiveStoreVisits de tc4-actions. Filtrar store_codes omitiendo tiendas con visitas activas y loguear STORE_ALREADY_VISITED_TODAY.',
+        gherkin: 'Given que el promotor hizo check-in en store_104 hoy\nWhen el reconciliador de las 11:00 AM procesa el lote\nThen store_104 se excluye conservando el bundle activo del promotor'
+      },
+      {
+        id: 'TCORE-9398',
+        title: 'Piso Operativo: Chunking gRPC de Catálogo > 4 MB',
+        category: 'MOD',
+        catLabel: 'MODIFICAR EXISTENTE',
+        catClass: 'bg-emerald-100 text-emerald-800',
+        scope: 'Exclusivo Algoritmo (D-09 · Aplica a las 10 tareas)',
+        service: 'tc4-execution-algorithm-service (Go 1.24)',
+        desc: 'Asegurar que el chunking contemplado en el título de TCORE-9398 cubra la llamada unaria de GetCatalogDetails para no desbordar el búfer de 4 MB de gRPC en clientes masivos.',
+        spec: 'Particionar el slice de store_codes y sku_codes en bloques de 10.000 ítems. Ejecutar sub-llamadas RPC con worker pool concurrente y consolidar el mapa de catálogo en memoria.',
+        gherkin: 'Given una carga de catálogo con 200.000 combinaciones SKU/tienda\nWhen se ejecuta el enriquecimiento\nThen se realizan sub-llamadas controladas sin error ResourceExhausted'
+      },
+      {
+        id: 'TCORE-9385',
+        title: 'DailyDeliveryWorkflow con Timezone IANA Local (03:00)',
+        category: 'MOD',
+        catLabel: 'MODIFICAR EXISTENTE',
+        catClass: 'bg-emerald-100 text-emerald-800',
+        scope: 'Transversal a Todas las Tareas (D-07)',
+        service: 'tc4-runtime (Go 1.24 / Temporal)',
+        desc: 'Garantizar que la entrega diaria a las 03:00 calculada en TCORE-9385 tome la zona horaria IANA de la organización (America/Santiago, America/Mexico_City) y no UTC rígido.',
+        spec: 'Recibir timezone en SchedulingParams. Calcular el próximo tiempo de ejecución a las 03:00 locales con time.LoadLocation respetando cambios de horario estacional DST.',
+        gherkin: 'Given una organización en America/Mexico_City (UTC-6)\nWhen se agenda la entrega diaria\nThen dispara exactamente a las 03:00 hora mexicana (09:00 UTC)'
+      },
+      {
+        id: 'TCORE-NEW-01',
+        title: 'Endpoint gRPC GetActiveStoreVisits en tc4-actions',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Exclusivo Algoritmo (D-01 · 10 tareas)',
+        service: 'tc4-actions (Go 1.24)',
+        desc: 'Expone la lista de tiendas con actividad o check-in en el día de negocio para que algorithm-service pueda ejecutar la exclusión D-01.',
+        spec: 'RPC GetActiveStoreVisits(ActiveVisitsRequest) returns (ActiveVisitsResponse { repeated string store_ids = 1; }). Consulta store_roles o collection de visitas en MongoDB.',
+        gherkin: 'Given que el promotor inició visita en store_104 hoy\nWhen algorithm-service invoca GetActiveStoreVisits\nThen store_104 figura en la lista de exclusión'
+      },
+      {
+        id: 'TCORE-NEW-02',
+        title: 'Inyección de Overrides de Presencia desde Catálogo en Ingesta',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Exclusivo Algoritmo (D-06 · Específico: presencia)',
+        service: 'tc4-execution-algorithm-service (Go 1.24)',
+        desc: 'Inyecta artificialmente tareas de presencia mandatorias para productos foco marcados en la maestra aunque no vengan alertados en el Parquet.',
+        spec: 'gRPC a configuration-service: GetStoreProductOverrides(tenant, stores). Inyectar filas sintéticas con alert_type="PRESENCIA" y score_fin=999.0 antes de ApplyPolicy.',
+        gherkin: 'Given el SKU 780111 con override en maestra pero ausente en Parquet\nWhen corre la ingesta\nThen se genera la tarea de presencia con score máximo para ese local'
+      },
+      {
+        id: 'TCORE-NEW-03',
+        title: 'Reconciliación de Check-in Offline desde Bloque checkInOutData en Avro',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Transversal a Todas las Tareas (D-02)',
+        service: 'tc4-actions (Go 1.24)',
+        desc: 'Subsanar asistencias en salas sin cobertura celular (sótanos) cuando el check-in online falla y viaja empaquetado dentro del payload Avro de sincronización.',
+        spec: 'En el subscriber de sincronización, deserializar checkInOutData. Si no existe asistencia previa, emitir iam.attendance.offline_reconciled con timestamps y GPS del paquete.',
+        gherkin: 'Given una visita ejecutada en sala subterránea sin 4G\nWhen la app sincroniza al salir a la calle\nThen el check-in se asienta retroactivamente con la hora exacta de inicio'
+      },
+      {
+        id: 'TCORE-NEW-04',
+        title: 'Auto-reparación de Coordenadas Geográficas (fix_georeferencia)',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Transversal a Todas las Tareas (D-05)',
+        service: 'tc4-actions (Go 1.24)',
+        desc: 'Evitar rechazos de auditoría por falso fraude cuando la cabecera GPS viene en 0.0 debido a retardo del hardware móvil en salas techadas.',
+        spec: 'Si visit_lat == 0 || visit_lon == 0, buscar en las respuestas de productos la primera coordenada válida (!= 0) y reescribir la cabecera antes de guardar.',
+        gherkin: 'Given un paquete de visita con cabecera GPS en (0.0, 0.0)\nAnd la respuesta del producto 2 tiene (-33.45, -70.66)\nWhen se procesa la visita\nThen se persiste con (-33.45, -70.66) aprobando la validación'
+      },
+      {
+        id: 'TCORE-NEW-05',
+        title: 'Ordenamiento de Tareas por Recorrido Físico de Muebles de Tienda',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Transversal a Todas las Tareas (D-10)',
+        service: 'tc4-mobile-adapter (Node.js 22)',
+        desc: 'Ordenar las tareas en la app móvil respetando la secuencia física de entrada → cabeceras → pasillos → cajas para optimizar los tiempos de desplazamiento.',
+        spec: 'En tc4GetDailyTasksOnCreate, cruzar categorías con store_furniture_layout. Ordenar primariamente por furniture.order ASC y secundariamente por score DESC.',
+        gherkin: 'Given una tarea de Panadería en entrada (orden 1) y una de Lácteos en pasillo 3 (orden 3)\nWhen la app decodifica el bundle\nThen Panadería figura primero en la lista'
+      },
+      {
+        id: 'TCORE-NEW-06',
+        title: 'Soporte de Modo Bomberazo para Interrupción de Visita por Urgencia',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Transversal a Todas las Tareas (D-08)',
+        service: 'tc4-runtime + tc4-actions + tc-mobile',
+        desc: 'Bloqueo interactivo en la app móvil cuando entra una alerta crítica urgente, obligando a resolverla antes de habilitar la rutina normal.',
+        spec: 'Flag is_urgent_interrupt = true en ExecutionTask. En tc4-actions, estado STORE_INTERRUPTED_BY_URGENCY. En TaskList.tsx, modal bloqueante.',
+        gherkin: 'Given una tienda con 10 tareas regulares y 1 urgente de bomberazo\nWhen el usuario abre la visita en el móvil\nThen solo la tarea urgente es ejecutable hasta confirmar su resolución'
+      }
+    ];
+
+    let currentDraftFilter = 'all';
+
+    function renderDrafts() {
+      const container = document.getElementById('tech-drafts-container');
+      container.innerHTML = '';
+
+      allTickets.forEach(d => {
+        if (currentDraftFilter !== 'all' && d.category !== currentDraftFilter) return;
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">${d.id}</span>
+              <h3 class="font-bold text-slate-900 text-sm">${d.title}</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-600">${d.scope}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${d.catClass}">${d.catLabel}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600">
+            <div class="space-y-2">
+              <div>
+                <span class="font-bold text-slate-700 block text-[11px] uppercase">Microservicio:</span>
+                <code class="mono text-indigo-700 bg-indigo-50 px-1 py-0.5 rounded text-[11px]">${d.service}</code>
+              </div>
+              <div>
+                <span class="font-bold text-slate-700 block text-[11px] uppercase">Problema y Alcance:</span>
+                <p class="text-slate-600 leading-relaxed">${d.desc}</p>
+              </div>
+              <div>
+                <span class="font-bold text-slate-700 block text-[11px] uppercase">Especificación Técnica:</span>
+                <p class="text-slate-700 leading-relaxed font-mono text-[11px] bg-slate-50 p-2 rounded border border-slate-200">${d.spec}</p>
+              </div>
+            </div>
+
+            <div>
+              <span class="font-bold text-slate-700 block text-[11px] uppercase mb-1">Criterios de Aceptación (Gherkin):</span>
+              <pre class="bg-slate-900 text-emerald-400 p-3 rounded-lg mono text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap">${d.gherkin}</pre>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterDrafts(cat) {
+      currentDraftFilter = cat;
+      document.querySelectorAll('.draft-filter-btn').forEach(btn => {
+        btn.className = 'draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+      });
+      const active = document.getElementById('btn-dr-' + cat);
+      active.className = 'draft-filter-btn px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-white';
+      renderDrafts();
+    }
+
+    renderDrafts();
+  </script>
+</body>
+</html>
