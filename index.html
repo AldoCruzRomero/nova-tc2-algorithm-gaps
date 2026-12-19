@@ -26,7 +26,7 @@
           <div class="flex items-center gap-2 mb-1">
             <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Gap Analysis Técnico</span>
             <span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Alcance: 10 Tareas vs. Específicas</span>
-            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">10 Tickets Jira (4 Mod + 6 Nuevos)</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">15 Tickets Jira (4 Mod + 11 Nuevos)</span>
           </div>
           <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
             Disparidad tc2 vs. Nova: Impacto en Terreno, BI y Mapeo Jira
@@ -663,6 +663,54 @@
 
       </div>
 
+      <!-- Dossier: El Conflicto Histórico de Eventos entre BI y Astrid -->
+      <div class="bg-gradient-to-r from-slate-900 to-zinc-900 rounded-xl p-6 text-white border border-slate-700 shadow-lg space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-700 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">AUDITORÍA HISTÓRICA</span>
+            <h3 class="font-bold text-base text-white">¿Por qué BI dijo que los eventos de Astrid «no le servían» y sigue pasando hoy?</h3>
+          </div>
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">ESTADO HOY: SIGUE PASANDO (BACKLOG)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-300">
+          <div class="space-y-2.5">
+            <h4 class="font-bold text-amber-400 uppercase tracking-wider text-[11px]">1. Las 4 Razones por las que los Eventos no le Servían a BI:</h4>
+            <ul class="space-y-2 leading-relaxed">
+              <li>
+                <strong class="text-white">A. Falta de Granularidad por SKU (item_id):</strong> Astrid diseñó eventos a nivel de tarea (<code class="mono text-indigo-300">task_id</code>). Pero el modelo de Machine Learning evalúa y calibra por <strong>producto individual</strong>. Sin <code class="mono text-indigo-300">item_id</code> correlacionado en la respuesta, BI no puede hacer el <code class="mono text-amber-300">JOIN</code> para medir la precisión del algoritmo (Verdaderos vs Falsos Positivos).
+              </li>
+              <li>
+                <strong class="text-white">B. Cero Visibilidad de Descartes (Sesgo de Selección):</strong> Solo se emitían tareas generadas. Data necesita saber qué filas del Parquet fueron <strong>rechazadas por la política y por qué motivo</strong> (<code class="mono text-amber-300">TOP_LIMIT_EXCEEDED</code>, <code class="mono text-amber-300">REJECTED_PROMO_COLLISION</code>) para corregir los sesgos del modelo matemático.
+              </li>
+              <li>
+                <strong class="text-white">C. Timestamps de Ingesta en vez de Fecha de Sala (TCORE-7481):</strong> Los eventos viajaban con la hora de procesamiento del servidor en UTC y el colector no extraía el <code class="mono text-indigo-300">created_at</code> móvil, impidiendo cruzar respuestas contra ocurrencias esperadas por día local.
+              </li>
+              <li>
+                <strong class="text-white">D. Stream Volátil vs Tablas en BigQuery:</strong> BI requería persistencia analítica estructurada, tipada y particionada por tenant en BigQuery, no un stream efímero de NATS con retención corta.
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="font-bold text-rose-400 uppercase tracking-wider text-[11px]">2. ¿Por qué sigue pasando al día de hoy (Diciembre 2026)?</h4>
+            <div class="p-3.5 bg-zinc-800/80 rounded-lg border border-zinc-700 space-y-2 leading-relaxed">
+              <p>
+                Aunque la arquitectura <strong class="text-white">ARQ-DIS-003</strong> reconoció el problema y formuló la solución en la <strong class="text-white">Decisión D7</strong>:
+              </p>
+              <ul class="space-y-1.5 list-disc list-inside text-slate-300">
+                <li>El ticket rector <code class="mono text-amber-300">TCORE-9399</code> (Decisiones a BigQuery por <code class="mono text-indigo-300">item_id, batch_id</code>) <strong>sigue en estado BACKLOG sin asignar</strong>.</li>
+                <li>Toda la épica <code class="mono text-amber-300">TCORE-5156</code> permanece congelada en el Backlog.</li>
+                <li><strong class="text-rose-300">El gran cabo suelto:</strong> La propia descripción de <code class="mono text-amber-300">TCORE-9399</code> declara textualmente: <em class="text-slate-400">"Fuera de alcance: Cambios en el collector y en tc4-actions para propagar item_id (se coordinan aparte)"</em>.</li>
+              </ul>
+              <p class="text-amber-200 font-semibold border-t border-zinc-700/80 pt-2">
+                ⚡ Conclusión: Aunque se construya TCORE-9399, sin un ticket puente en tc4-actions y el collector (TCORE-NEW-11), el circuito sigue roto y BI seguirá sin poder unir las respuestas con el algoritmo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ========================================== -->
@@ -890,6 +938,13 @@
                 <strong>Modelo de Dimensión Canónica Dual y Normalización:</strong> Mapea nombres tc2 vs Nova en la Capa Semántica para no romper Looker/PowerBI ni medidas de OSA/Venta Perdida. *(5 pts · CRÍTICA)*.
               </p>
             </div>
+
+            <div class="p-3 bg-rose-50/50 rounded-lg border border-rose-200 space-y-1">
+              <span class="font-bold font-mono text-rose-800">TCORE-NEW-11 · tc4-actions + tc4-tasks-event-collector</span>
+              <p class="text-rose-900">
+                <strong>Propagación de item_id en Respuestas hacia BigQuery:</strong> Resuelve el vacío de TCORE-9399 inyectando item_id en el evento NATS de respuesta para que Data pueda unir respuestas con sugerencias. *(5 pts · CRÍTICA)*.
+              </p>
+            </div>
           </div>
         </div>
 
@@ -904,14 +959,14 @@
 
       <div class="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Especificaciones y Criterios Gherkin de los 14 Tickets</h2>
-          <p class="text-sm text-slate-500 mt-1">4 Tickets Existentes de TCORE-5156 a Modificar + 10 Nuevos Tickets a Crear</p>
+          <h2 class="text-xl font-bold text-slate-900">Especificaciones y Criterios Gherkin de los 15 Tickets</h2>
+          <p class="text-sm text-slate-500 mt-1">4 Tickets Existentes de TCORE-5156 a Modificar + 11 Nuevos Tickets a Crear</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <button onclick="filterDrafts('all')" id="btn-dr-all" class="draft-filter-btn px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-white">Todos (14)</button>
+          <button onclick="filterDrafts('all')" id="btn-dr-all" class="draft-filter-btn px-2.5 py-1 rounded-lg font-bold bg-zinc-800 text-white">Todos (15)</button>
           <button onclick="filterDrafts('MOD')" id="btn-dr-MOD" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Existentes a Modificar (4)</button>
-          <button onclick="filterDrafts('NEW')" id="btn-dr-NEW" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Nuevos a Crear (10)</button>
+          <button onclick="filterDrafts('NEW')" id="btn-dr-NEW" class="draft-filter-btn px-2.5 py-1 rounded-lg font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Nuevos a Crear (11)</button>
         </div>
       </div>
 
@@ -1176,6 +1231,18 @@
         desc: 'Unificar las dimensiones de tareas entre tc2 y Nova evitando bifurcación en reportes y colapso de medidas calculadas (OSA y Venta Perdida) para garantizar continuidad histórica.',
         spec: 'Definir en la capa semántica canonical_task_type con CASE WHEN mapeando INSTOCK y QUIEBRE -> QUIEBRE, AJUSTE_INVENTARIO y DESABASTO -> DESABASTO, VENTA_0 y VENTA_CERO -> VENTA_CERO. Exponer legacy_task_type para contratos externos.',
         gherkin: 'Given datos históricos de tc2 con INSTOCK y datos nuevos de Nova con QUIEBRE\nWhen se consulta la medida OSA_Rate desglosada por canonical_task_type\nThen se consolidan en una única serie temporal continua sin quiebres'
+      },
+      {
+        id: 'TCORE-NEW-11',
+        title: 'Propagación de item_id en Respuestas de Tareas hacia BigQuery',
+        category: 'NEW',
+        catLabel: 'NUEVO TICKET A CREAR',
+        catClass: 'bg-rose-100 text-rose-800',
+        scope: 'Data & Analytics (D7)',
+        service: 'tc4-actions + tc4-tasks-event-collector (Go 1.24)',
+        desc: 'Propagar item_id desde las respuestas del promotor en tc4-actions hacia el event collector y la tabla de respuestas en BigQuery para cerrar el vacío dejado como "fuera de alcance" en TCORE-9399.',
+        spec: 'En tc4-actions, al emitir el evento NATS de respuesta de tarea de algoritmo, inyectar el item_id de cada producto respondido en el payload. Modificar tc4-tasks-event-collector para persistir item_id en BigQuery permitiendo el JOIN (item_id, batch_id) con las decisiones del algoritmo.',
+        gherkin: 'Given una respuesta de promotor para un SKU específico en una tarea agrupada\nWhen tc4-actions publica el evento a NATS\nThen tc4-tasks-event-collector persiste el item_id en BigQuery\nAnd Data puede cruzar la respuesta con la sugerencia original del modelo'
       }
     ];
 
