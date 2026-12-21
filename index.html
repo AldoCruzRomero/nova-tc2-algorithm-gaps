@@ -100,6 +100,11 @@
             <span class="text-xs font-bold text-rose-600 font-mono">NUEVO TICKET + TCORE-9395</span>
           </div>
 
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">Los modelos matemáticos de Machine Learning envían corridas diurnas o archivos incrementales durante el día (ej. 11:00 AM o 14:00 PM) para corregir o sumar alertas. Si un promotor llegó a las 09:00 AM e inició check-in, la entrega diurna no debe pisar la tienda en la que está trabajando.</span>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
             <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
               <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
@@ -131,6 +136,11 @@
               <h3 class="font-bold text-slate-900 text-sm">Check-in Offline en Salas Blindadas (Doble Canal Avro)</h3>
             </div>
             <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-actions</span>
+          </div>
+
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">Las salas de venta de hipermercados (Walmart, Chedraui, Carrefour, Líder) se ubican frecuentemente en sótanos, túneles o bajo estructuras metálicas blindadas donde la cobertura celular 4G/5G es nula. La llamada HTTP online falla por timeout en el punto de entrada.</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
@@ -166,6 +176,11 @@
             <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9394</span>
           </div>
 
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">Las tiendas de conveniencia y proximidad tienen formatos reducidos (1 o 2 pasillos y 50 m²) con tiempos de visita estandarizados por contrato de solo 15 minutos. Si el promotor recibe 40 alertas de hipermercado, es humanamente imposible auditarlas y el cumplimiento se desploma al 20%.</span>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
             <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
               <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
@@ -197,6 +212,11 @@
               <h3 class="font-bold text-slate-900 text-sm">Supresión de Presencia por Colisión con Promociones Activas</h3>
             </div>
             <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9394</span>
+          </div>
+
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">En sala coinciden alertas automáticas de algoritmo con tareas humanas de trade marketing (ej. auditoría de promociones pactadas para el mismo SKU). Auditar la promoción ya confirma la presencia del producto; generar ambas duplica formularios y genera métricas contradictorias en BI.</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
@@ -232,6 +252,11 @@
             <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-actions</span>
           </div>
 
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">Al entrar a un local cerrado, el chip GPS de los teléfonos Android de gama media tarda entre 60 y 120 segundos en triangular satélites (TTFF). Si el promotor inicia visita de inmediato en la puerta, la cabecera viaja en (0.0, 0.0) y el servidor la tilda de falso fraude.</span>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
             <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
               <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
@@ -254,6 +279,12 @@
             </div>
           </div>
         </div>
+              <p class="leading-relaxed">
+                En <code class="mono text-[11px]">tc4-actions</code>, si <code class="mono text-[11px]">visit_lat == 0</code>, escanear las mediciones hijas, tomar la primera coordenada válida y reescribir la cabecera antes de persistir.
+              </p>
+            </div>
+          </div>
+        </div>
 
         <!-- D-06 -->
         <div class="bg-white rounded-xl border border-rose-200 p-5 shadow-sm space-y-3">
@@ -263,6 +294,11 @@
               <h3 class="font-bold text-slate-900 text-sm">Inyección de Overrides de Presencia Mandatoria por Maestra</h3>
             </div>
             <span class="text-xs font-bold text-rose-600 font-mono">NUEVO TICKET EN algorithm-service</span>
+          </div>
+
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">Los lanzamientos de productos nuevos (innovación) no tienen historial de venta ni inventario en los últimos 30 días. El modelo predictivo jamás los alerta, pero comercialmente la marca pagó auditoría obligatoria en el 100% de salas del país.</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
@@ -298,6 +334,11 @@
             <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9385</span>
           </div>
 
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">TeamCore opera en países con hasta 3 horas de diferencia horaria (UTC-3 a UTC-6). Un cron rígido a las 05:00 UTC dispara a las 11:00 PM de la noche anterior en México y expira a las 17:00 PM de la tarde, desapareciendo de la app en plena jornada de ruta.</span>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
             <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
               <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
@@ -329,6 +370,11 @@
               <h3 class="font-bold text-slate-900 text-sm">Modo Bomberazo (Interrupción por Tarea Urgente)</h3>
             </div>
             <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN runtime + mobile</span>
+          </div>
+
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">Ocurren contingencias comerciales extremas (retiros sanitarios de producto vencido, quiebres críticos en Cyber o auditorías imprevistas) que exigen resolución inmediata antes de que el promotor continúe con su lista regular de tareas.</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
@@ -364,6 +410,11 @@
             <span class="text-xs font-bold text-emerald-600 font-mono">VA EN EXISTENTE: TCORE-9398</span>
           </div>
 
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">El protocolo gRPC / HTTP2 tiene un límite de transporte por defecto de 4 MB. Cadenas con catálogos masivos (+190.000 combinaciones SKU/tienda) desbordan la llamada unaria de enriquecimiento de catálogo, abortando la ingesta completa del cliente.</span>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
             <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
               <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
@@ -395,6 +446,11 @@
               <h3 class="font-bold text-slate-900 text-sm">Orden Físico de Muebles de Tienda (Layout en Mobile)</h3>
             </div>
             <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-mobile-adapter</span>
+          </div>
+
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">Los supermercados tienen un layout físico (entrada → islas → pasillos → cajas). Si la app ordena por score matemático, el promotor camina en zigzag de un extremo a otro de la sala perdiendo hasta un 40% de su tiempo de jornada en traslados.</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
@@ -430,6 +486,11 @@
             <span class="text-xs font-bold text-purple-600 font-mono">NUEVO TICKET EN tc4-actions</span>
           </div>
 
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">En zonas con señal débil, el promotor pulsa "Sincronizar" 2 o 3 veces repetidamente al ver que la pantalla tarda en responder. En el backend, las peticiones HTTP concurrentes pasan la validación de no existencia al mismo milisegundo e insertan duplicados en base de datos.</span>
+          </div>
+
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
             <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
               <span class="font-bold text-slate-800 block text-[11px] uppercase text-blue-600">1. La Diferencia Técnica</span>
@@ -461,6 +522,11 @@
               <h3 class="font-bold text-slate-900 text-sm">Sincronización Tardía (Ventana de 3 Días / 72 Horas)</h3>
             </div>
             <span class="text-xs font-bold text-rose-600 font-mono">NUEVO TICKET EN tc4-actions + task-service</span>
+          </div>
+
+          <div class="bg-amber-50/70 p-3 rounded-lg border border-amber-200/80 text-xs text-amber-950">
+            <strong class="text-amber-800 font-bold block text-[11px] uppercase tracking-wide mb-1">🔍 ¿Por qué ocurre en terreno? (Causa Raíz Operativa):</strong>
+            <span class="leading-relaxed">La semana laboral de retail no termina el viernes. Miles de promotores trabajan los viernes por la tarde y sábados en salas sin cobertura y sincronizan el domingo en su casa o el lunes en la mañana; no pueden ser rechazados por expiración diaria.</span>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
