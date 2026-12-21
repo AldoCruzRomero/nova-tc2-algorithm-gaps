@@ -1,7 +1,8 @@
 # Gap Analysis: Tareas de Algoritmo · tc2 vs. Nova (tc4)
 
-> **Artefacto interactivo desplegado en GitHub Pages:**  
-> 🌐 **[https://aldocruzromero.github.io/nova-tc2-algorithm-gaps/](https://aldocruzromero.github.io/nova-tc2-algorithm-gaps/)**
+> **Artefactos interactivos desplegados en GitHub Pages:**  
+> 🌐 **1. Gap Analysis General:** [https://aldocruzromero.github.io/nova-tc2-algorithm-gaps/](https://aldocruzromero.github.io/nova-tc2-algorithm-gaps/)  
+> 🔍 **2. Auditoría de los 9 Pull Requests (ARQ-DIS-003):** [https://aldocruzromero.github.io/nova-tc2-algorithm-gaps/prs.html](https://aldocruzromero.github.io/nova-tc2-algorithm-gaps/prs.html)
 
 ---
 
