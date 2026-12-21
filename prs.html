@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría de 9 PRs (ARQ-DIS-003) vs. Gap Analysis de Terreno · Nova tc4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    code, pre, .mono { font-family: 'JetBrains Mono', monospace; }
+    .gradient-header {
+      background: linear-gradient(135deg, #09090b 0%, #18181b 50%, #27272a 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="gradient-header text-white border-b border-zinc-700/60 shadow-xl sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Auditoría Pull Requests</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ARQ-DIS-003</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Rama: feature/TCORE-5156-tareas-algoritmo</span>
+          </div>
+          <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            Auditoría Técnica: 9 PRs de Nova vs. Gap Analysis de Terreno
+          </h1>
+          <p class="text-sm text-slate-300">
+            Evaluación exhaustiva de cobertura: qué resuelven los PRs en Backend y BI frente a los riesgos operativos que siguen abiertos en sala
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors flex items-center gap-1.5">
+            <span>←</span> Volver al Gap Analysis
+          </a>
+          <div class="text-right hidden sm:block">
+            <p class="text-xs text-slate-400">Estado de los PRs en GitHub</p>
+            <p class="text-xs font-bold text-amber-400">9 PRs ABIERTOS (OPEN)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-2 mt-5 border-t border-zinc-800 pt-3 overflow-x-auto text-sm">
+        <button onclick="switchTab('tab-kpis')" id="btn-tab-kpis" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors bg-indigo-600 text-white">
+          1. Resumen Ejecutivo & KPIs
+        </button>
+        <button onclick="switchTab('tab-prs')" id="btn-tab-prs" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          2. Matriz de los 9 PRs Auditados
+        </button>
+        <button onclick="switchTab('tab-gaps-eval')" id="btn-tab-gaps-eval" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          3. Evaluación de los 15 Gaps (Semáforo)
+        </button>
+        <button onclick="switchTab('tab-bi-d7')" id="btn-tab-bi-d7" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          4. La Victoria con BI (Decisión D7)
+        </button>
+        <button onclick="switchTab('tab-deploy')" id="btn-tab-deploy" class="tab-btn px-3 py-1.5 rounded-md font-medium transition-colors text-slate-300 hover:text-white hover:bg-zinc-800">
+          5. Secuencia de Despliegue & Pendientes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: RESUMEN EJECUTIVO & KPIS -->
+    <!-- ========================================== -->
+    <section id="tab-kpis" class="tab-content space-y-6">
+
+      <!-- Top Metric Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-1">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Total PRs Auditados</span>
+          <div class="flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-slate-900">9</span>
+            <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">100% OPEN</span>
+          </div>
+          <p class="text-[11px] text-slate-500">En 9 repositorios clave de Nova</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-emerald-200 shadow-sm space-y-1 bg-emerald-50/20">
+          <span class="text-xs font-semibold text-emerald-800 uppercase">Resueltos al 100%</span>
+          <div class="flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-emerald-600">5</span>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">33.3%</span>
+          </div>
+          <p class="text-[11px] text-emerald-700 font-medium">BI, BigQuery, Lotes, Catálogo, Nombres</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-amber-200 shadow-sm space-y-1 bg-amber-50/20">
+          <span class="text-xs font-semibold text-amber-800 uppercase">Parcialmente Resueltos</span>
+          <div class="flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-amber-600">3</span>
+            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">20.0%</span>
+          </div>
+          <p class="text-[11px] text-amber-700 font-medium">Pinned Store (D1), Ventana 3d, Idempotencia</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-rose-200 shadow-sm space-y-1 bg-rose-50/20">
+          <span class="text-xs font-semibold text-rose-800 uppercase">Siguen Abiertos (En Terreno)</span>
+          <div class="flex items-baseline justify-between">
+            <span class="text-3xl font-extrabold text-rose-600">7</span>
+            <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">46.7%</span>
+          </div>
+          <p class="text-[11px] text-rose-700 font-medium">Check-in offline, GPS (0,0), Mobile, Concurrencia</p>
+        </div>
+      </div>
+
+      <!-- Executive Verdict & Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+            <span>⚖️</span> Veredicto de Ingeniería de la Auditoría
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Los 9 Pull Requests representan un <strong>salto arquitectónico mayúsculo para Nova</strong>. Resuelven con maestría técnica la columna vertebral del backend: el empaquetado atómico de lotes sellados en <code class="mono text-[11px]">task-service</code>, la orquestación en Temporal y, de manera sobresaliente, <strong>la controversia histórica con el equipo de BI y Data</strong> (implementando la respuesta v1.1 con <code class="mono text-[11px]">item_id</code> y normalizando los nombres para no quebrar Looker ni la Capa Semántica).
+          </p>
+          <div class="p-3.5 bg-rose-50 rounded-lg border border-rose-200 text-xs text-rose-900 space-y-2">
+            <span class="font-bold block text-rose-800 text-[11px] uppercase tracking-wide">⚠️ El Gran Riesgo de Corte (Go-Live Risk):</span>
+            <p class="leading-relaxed">
+              El <strong>46.7% de los gaps que siguen abiertos (7 puntos)</strong> reside enteramente en la <strong>resiliencia física en el punto de venta</strong>: salas subterráneas blindadas sin 4G (check-in offline), retardo de señal GPS (auto-reparación), doble pulsación simultánea de sync por el promotor (advisory lock) y la experiencia visual en <code class="mono text-[11px]">tc-mobile</code> (muebles e íconos). Desplegar estos 9 PRs habilita la arquitectura, pero sin construir la capa defensiva de sala, los reclamos de los promotores en terreno persistirán.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider mb-2 text-slate-500">Distribución de Cobertura</h4>
+            <div class="h-48 relative flex items-center justify-center">
+              <canvas id="kpiDoughnutChart"></canvas>
+            </div>
+          </div>
+          <div class="border-t border-slate-100 pt-3 text-[11px] space-y-1 text-slate-500">
+            <div class="flex justify-between items-center"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Resuelto al 100%</span><span class="font-bold text-slate-700">5 puntos (33%)</span></div>
+            <div class="flex justify-between items-center"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Parcialmente Resuelto</span><span class="font-bold text-slate-700">3 puntos (20%)</span></div>
+            <div class="flex justify-between items-center"><span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Abierto (Falta en Terreno)</span><span class="font-bold text-slate-700">7 puntos (47%)</span></div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: MATRIZ DE LOS 9 PRS AUDITADOS -->
+    <!-- ========================================== -->
+    <section id="tab-prs" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>📦</span> Los 9 Pull Requests de la Rama feature/TCORE-5156-tareas-algoritmo
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">Inspección técnica detallada de cada PR abierto en la organización ENG-Teamcore4-0</p>
+        </div>
+        <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold font-mono">Branch: feature/TCORE-5156-tareas-algoritmo</span>
+      </div>
+
+      <!-- PR Cards Grid -->
+      <div class="space-y-4">
+
+        <!-- PR 1: algorithm-service -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #29</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-execution-algorithm-service/pull/29" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-execution-algorithm-service: ARQ-DIS-003: Ingesta del archivo, política y lotes en TSK</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Go 1.24</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Ingesta Pub/Sub GCS + reconciliación 15m; módulo <code class="mono text-[10px]">loadforcedpresence</code>; evaluación de política pura; chunking de catálogo; endpoint de reproceso administrativo con auditoría.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>D-06 (Overrides de Presencia)</strong> mediante <code class="mono text-[10px]">loadforcedpresence</code>; <strong>D-09 (Chunking gRPC)</strong> en catálogo masivo.</p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">Qué Deja Pendiente</span>
+              <p>Poda específica de 8 tareas para canal conveniencia (D-03); supresión de presencia ante promociones activas (D-04).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 2: execution-task-service -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #241</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-execution-task-service/pull/241" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-execution-task-service: Lotes sellados de tareas de algoritmo y entrega por lote</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Python / FastAPI</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Registro atómico de lotes con OpenBatch / SealBatch; puntero de versión vigente; mecanismo de <strong>Pinned Store (Local Fijado)</strong> que protege al promotor durante su check-in activo.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>D-01 (Protección de Visitas Activas):</strong> La figura de Pinned Store evita que una entrega posterior pise el trabajo en góndola.</p>
+            </div>
+            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 space-y-1 text-amber-900">
+              <span class="font-bold block text-[11px] uppercase text-amber-700">Condición Operativa</span>
+              <p>Funciona si el check-in ocurrió de forma online; si el check-in se hizo offline sin red, la fijación del lote no se asienta en el servidor.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 3: runtime -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #131</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-runtime/pull/131" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-runtime: Entrega de lotes de algoritmo, reconciliador y reentrega por check-in</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Go / Temporal</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Consumo de <code class="mono text-[10px]">task.batch-sealed.v1</code> por RabbitMQ; Workflow de reconciliación que barre D−1 y D; reentrega por check-in de versión fijada; clientes gRPC con mTLS.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>D-07 (Timezone IANA):</strong> Respalda la jornada local eliminando el desfase de 05:00 UTC fijas.</p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">Qué Deja Pendiente</span>
+              <p>No implementa Modo Bomberazo (D-08); una urgencia crítica no puede congelar las entregas regulares.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 4: actions -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #310</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-actions/pull/310" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-actions: Proyección de tareas de algoritmo en store_roles y respuesta v1.1</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Go 1.24</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Proyección en <code class="mono text-[10px]">store_roles</code> con TTL de 90 días; <strong>Contrato de Respuesta v1.1 con item_id, batch_id y tc2_origin_type</strong>; reentrega por check-in con <code class="mono text-[10px]">pin_epoch</code>.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>Cierre de Brecha BI (D7):</strong> Inyecta <code class="mono text-[10px]">item_id</code> en cada respuesta para que Data pueda unirla con las decisiones del modelo.</p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">Qué Deja Pendiente</span>
+              <p>No deserializa <code class="mono text-[10px]">checkInOutData</code> de Avro (D-02); no tiene <code class="mono text-[10px]">fix_georeferencia</code> (D-05); no tiene Redlock contra doble sync (D-11).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 5: tasks-event-collector -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #61</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-tasks-event-collector/pull/61" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-tasks-event-collector: Decisiones y políticas en BigQuery y respuesta v1.1</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Python / RabbitMQ</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Consumo de decisiones y políticas por RabbitMQ aisladas por tenant; esquema de respuesta v1.1 con <code class="mono text-[10px]">item_id</code> en la tabla <code class="mono text-[10px]">task_answers</code>; idempotencia en BigQuery para no duplicar filas en escrituras fallidas.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>Persistencia de item_id en BigQuery (D7):</strong> Alimenta la base analítica necesaria para el reentrenamiento de ML.</p>
+            </div>
+            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 space-y-1 text-amber-900">
+              <span class="font-bold block text-[11px] uppercase text-amber-700">Condición Operativa</span>
+              <p>El colector escribe por llamada unaria sin buffer compartido. Requiere validación de throughput bajo carga real en QA.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 6: execution-configuration-service -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #375</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-execution-configuration-service/pull/375" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-execution-configuration-service: Tipos y formularios de algoritmo, categorías y catálogo</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Go 1.24</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Definición de tipos con <code class="mono text-[10px]">tc2_origin_type</code>; formularios por tipo y categoría; endpoints <code class="mono text-[10px]">/category-codes</code> y resolución; políticas Istio de referencia.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>Mapeo Canónico de Nombres:</strong> <code class="mono text-[10px]">tc2_origin_type</code> permite saber a qué constante de tc2 corresponde cada nuevo tipo de Nova.</p>
+            </div>
+            <div class="p-3 bg-rose-50 rounded-lg border border-rose-200 space-y-1 text-rose-900">
+              <span class="font-bold block text-[11px] uppercase text-rose-700">Alerta de Producto</span>
+              <p>Los tipos de algoritmo se crean con <code class="mono text-[10px]">visible: True</code> en templates, apareciendo en el catálogo manual de todos los clientes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 7: iam -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #800</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-iam/pull/800" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-iam: Permiso gestion_politica_algoritmo</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Python / PostgreSQL</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Creación del permiso <code class="mono text-[10px]">gestion_politica_algoritmo</code> para gobernar la publicación de políticas y reproceso de lotes, con migración reversible.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>Seguridad y Gobernanza:</strong> Protege las APIs de políticas de algoritmo contra modificaciones no autorizadas.</p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold block text-[11px] uppercase text-slate-600">Nota de Revisión</span>
+              <p>Pendiente restringir el permiso al plan Actions (<code class="mono text-[10px]">client_plan_id = 3</code>) en <code class="mono text-[10px]">plans.json</code>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 8: data-pipeline -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #77</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-data-pipeline/pull/77" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-data-pipeline: Respuestas unidas a decisiones y equivalencia con el export de TC-2.0</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">SQLMesh / DuckDB</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Creación del modelo <code class="mono text-[10px]">fct_algorithm_answer</code> uniendo respuestas y sugerencias; modelo <code class="mono text-[10px]">mediciones_equivalencia_tc2_descartes</code>; auditoría <code class="mono text-[10px]">tasks_tc2_late_measurement</code> para respuestas de más de 3 días.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>Cierre de Brecha de BI y Capa Semántica:</strong> Garantiza paridad analítica con tc2 y permite el reentrenamiento de ML.</p>
+            </div>
+            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 space-y-1 text-amber-900">
+              <span class="font-bold block text-[11px] uppercase text-amber-700">Condición Operativa</span>
+              <p>El reproceso de mediciones que lleguen después de los 3 días sigue siendo un procedimiento manual.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PR 9: visit-plans-service -->
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-indigo-100 text-indigo-800">PR #53</span>
+              <a href="https://github.com/ENG-Teamcore4-0/tc4-visit-plans-service/pull/53" target="_blank" class="font-bold text-slate-900 text-sm hover:text-indigo-600 transition-colors">tc4-visit-plans-service: gRPC interno ListAssignedStores para el algoritmo</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OPEN</span>
+              <span class="text-xs text-slate-500 font-mono">Go / PostgreSQL</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+              <span class="font-bold text-slate-700 block text-[11px] uppercase">Cambios Clave</span>
+              <p class="text-slate-600">Servidor gRPC interno <code class="mono text-[10px]">ListAssignedStores</code> para resolver locales enrolados por usuario; migración de índice concurrente <code class="mono text-[10px]">planning.enrollment</code>.</p>
+            </div>
+            <div class="p-3 bg-emerald-50 rounded-lg border border-emerald-200 space-y-1 text-emerald-900">
+              <span class="font-bold block text-[11px] uppercase text-emerald-700">Qué Gap Resuelve</span>
+              <p><strong>Asignación Dinámica de Rutas:</strong> Permite al algoritmo asignar la tarea al promotor que efectivamente tiene enrolada la tienda ese día.</p>
+            </div>
+            <div class="p-3 bg-amber-50 rounded-lg border border-amber-200 space-y-1 text-amber-900">
+              <span class="font-bold block text-[11px] uppercase text-amber-700">Advertencia de DB</span>
+              <p>Medir el tiempo del <code class="mono text-[10px]">CREATE INDEX CONCURRENTLY</code> en la tabla de enrolamiento en producción antes de ejecutar.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: EVALUACIÓN DE LOS 15 GAPS (SEMÁFORO) -->
+    <!-- ========================================== -->
+    <section id="tab-gaps-eval" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">Semáforo de Cobertura: Los 15 Puntos Evaluados</h2>
+        <p class="text-sm text-slate-500 mt-1">Comparativa técnica entre la especificación de brechas y lo implementado en los 9 PRs</p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600">
+            <thead class="bg-slate-100 text-[11px] uppercase font-semibold text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Gap / Requerimiento</th>
+                <th class="py-3 px-4">Ámbito</th>
+                <th class="py-3 px-4 text-center">Estado con los 9 PRs</th>
+                <th class="py-3 px-4">PR Responsable</th>
+                <th class="py-3 px-4">Diagnóstico de Ingeniería</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-mono text-[11px]">
+              <!-- 1. D7 BI -->
+              <tr class="bg-emerald-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">Cruce Analítico BI y Cierre de Modelo (D7)</td>
+                <td class="py-3 px-4 text-indigo-700 font-sans">Data & BI</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✅ 100% RESUELTO</span></td>
+                <td class="py-3 px-4 text-slate-800">#310, #61, #77</td>
+                <td class="py-3 px-4 font-sans text-slate-600">Respuesta v1.1 viaja con item_id y batch_id; data-pipeline genera fct_algorithm_answer.</td>
+              </tr>
+              <!-- 2. Nombres Capa Semántica -->
+              <tr class="bg-emerald-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">Equivalencia de Nombres en Capa Semántica</td>
+                <td class="py-3 px-4 text-indigo-700 font-sans">Capa Semántica</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✅ 100% RESUELTO</span></td>
+                <td class="py-3 px-4 text-slate-800">#375, #77</td>
+                <td class="py-3 px-4 font-sans text-slate-600">tc2_origin_type y tabla de equivalencia en BigQuery mapean QUIEBRE -> INSTOCK para no quebrar Looker.</td>
+              </tr>
+              <!-- 3. Overrides presencia -->
+              <tr class="bg-emerald-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-06 · Overrides de Presencia Mandatoria</td>
+                <td class="py-3 px-4 text-indigo-700 font-sans">Algoritmo (Presencia)</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✅ 100% RESUELTO</span></td>
+                <td class="py-3 px-4 text-slate-800">#29</td>
+                <td class="py-3 px-4 font-sans text-slate-600">Herramienta loadforcedpresence inyecta SKUs foco con score máximo antes de la política.</td>
+              </tr>
+              <!-- 4. Timezone IANA -->
+              <tr class="bg-emerald-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-07 · Timezone IANA Local a las 03:00</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✅ 100% RESUELTO</span></td>
+                <td class="py-3 px-4 text-slate-800">#131, #241</td>
+                <td class="py-3 px-4 font-sans text-slate-600">Temporal orquesta según huso horario IANA de la organización, descartando el UTC rígido.</td>
+              </tr>
+              <!-- 5. Chunking 4MB -->
+              <tr class="bg-emerald-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-09 · Chunking de Catálogo gRPC > 4 MB</td>
+                <td class="py-3 px-4 text-indigo-700 font-sans">Algoritmo (10 tareas)</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">✅ 100% RESUELTO</span></td>
+                <td class="py-3 px-4 text-slate-800">#29, #375</td>
+                <td class="py-3 px-4 font-sans text-slate-600">Particionamiento de sub-llamadas en bloques de 10.000 códigos sin error ResourceExhausted.</td>
+              </tr>
+              <!-- 6. D-01 Pinned stores -->
+              <tr class="bg-amber-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-01 · Exclusión de Visitas en Curso</td>
+                <td class="py-3 px-4 text-indigo-700 font-sans">Algoritmo (10 tareas)</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">🟡 PARCIAL</span></td>
+                <td class="py-3 px-4 text-slate-800">#241, #310</td>
+                <td class="py-3 px-4 font-sans text-slate-600">Resuelto vía "Pinned Store" si hubo check-in online; no cubre check-in offline no reportado.</td>
+              </tr>
+              <!-- 7. D-12 Late sync -->
+              <tr class="bg-amber-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-12 · Sincronización Tardía (3 Días)</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">🟡 PARCIAL</span></td>
+                <td class="py-3 px-4 text-slate-800">#310, #77</td>
+                <td class="py-3 px-4 font-sans text-slate-600">TTL ampliado a 90 días en Actions y Data tolera 3 días, pero el reproceso posterior sigue siendo manual.</td>
+              </tr>
+              <!-- 8. D-11 Idempotencia -->
+              <tr class="bg-amber-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-11 · Idempotencia contra Doble Sync</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">🟡 PARCIAL</span></td>
+                <td class="py-3 px-4 text-slate-800">#61</td>
+                <td class="py-3 px-4 font-sans text-slate-600">El Collector evita duplicar en BigQuery, pero tc4-actions no tiene lock transaccional en API.</td>
+              </tr>
+              <!-- 9. D-02 Checkin offline -->
+              <tr class="bg-rose-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-02 · Check-in Offline en Salas Blindadas</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">❌ ABIERTO</span></td>
+                <td class="py-3 px-4 text-slate-400">Ninguno</td>
+                <td class="py-3 px-4 font-sans text-rose-700 font-medium">No deserializa checkInOutData de Avro; ausentismo falso persiste en sótanos.</td>
+              </tr>
+              <!-- 10. D-05 Fix geo -->
+              <tr class="bg-rose-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-05 · Auto-reparación Coordenadas GPS (0,0)</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">❌ ABIERTO</span></td>
+                <td class="py-3 px-4 text-slate-400">Ninguno</td>
+                <td class="py-3 px-4 font-sans text-rose-700 font-medium">No hay port de fix_georeferencia; visitas con lat/lon en 0 se descartan por falso fraude.</td>
+              </tr>
+              <!-- 11. D-03 Conveniencia -->
+              <tr class="bg-rose-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-03 · Poda de Topes Canal Conveniencia</td>
+                <td class="py-3 px-4 text-indigo-700 font-sans">Algoritmo (10 tareas)</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">❌ ABIERTO</span></td>
+                <td class="py-3 px-4 text-slate-400">Ninguno</td>
+                <td class="py-3 px-4 font-sans text-rose-700 font-medium">ApplyPolicy maneja tope plano y no poda a 8 tareas en visitas breves de 15 min.</td>
+              </tr>
+              <!-- 12. D-04 Colisión promo -->
+              <tr class="bg-rose-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-04 · Colisión Presencia vs Promoción</td>
+                <td class="py-3 px-4 text-indigo-700 font-sans">Algoritmo (Presencia)</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">❌ ABIERTO</span></td>
+                <td class="py-3 px-4 text-slate-400">Ninguno</td>
+                <td class="py-3 px-4 font-sans text-rose-700 font-medium">No cruza tareas humanas con algoritmo; genera cuestionarios duplicados para el mismo SKU.</td>
+              </tr>
+              <!-- 13. D-08 Bomberazo -->
+              <tr class="bg-rose-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-08 · Modo Bomberazo (Interrupción por Urgencia)</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">❌ ABIERTO</span></td>
+                <td class="py-3 px-4 text-slate-400">Ninguno</td>
+                <td class="py-3 px-4 font-sans text-rose-700 font-medium">No existe flag is_urgent_interrupt ni bloqueo interactivo en la app móvil.</td>
+              </tr>
+              <!-- 14. D-10 Muebles -->
+              <tr class="bg-rose-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">D-10 · Orden Físico por Muebles de Tienda</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal Mobile</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">❌ ABIERTO</span></td>
+                <td class="py-3 px-4 text-slate-400">Ninguno</td>
+                <td class="py-3 px-4 font-sans text-rose-700 font-medium">tc4-mobile-adapter no cruza categorías con store_furniture_layout; promotor camina en zigzag.</td>
+              </tr>
+              <!-- 15. Mobile icons -->
+              <tr class="bg-rose-50/30">
+                <td class="py-3 px-4 font-bold text-slate-900 font-sans">Mapeo de Íconos en Mobile (IconNames.js)</td>
+                <td class="py-3 px-4 text-purple-700 font-sans">Transversal Mobile</td>
+                <td class="py-3 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">❌ ABIERTO</span></td>
+                <td class="py-3 px-4 text-slate-400">Ninguno</td>
+                <td class="py-3 px-4 font-sans text-rose-700 font-medium">Sin mapeo explícito en el adapter, DESABASTO y VENTA_CERO caen al ícono genérico gris DefaultV1.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: LA VICTORIA CON BI (DECISIÓN D7) -->
+    <!-- ========================================== -->
+    <section id="tab-bi-d7" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">Cómo se Resolvió el Conflicto Histórico de Eventos con BI</h2>
+        <p class="text-sm text-slate-500 mt-1">Detalle del flujo cerrado de datos entre Actions, Event Collector y Data-Pipeline</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-900 text-sm border-b border-slate-100 pb-2">El Flujo de Respuesta v1.1 hacia BigQuery</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            El reclamo de BI era contundente: <em>"Los eventos de Astrid no traen item_id y no podemos unir las respuestas a las sugerencias del modelo"</em>.
+          </p>
+          <div class="p-4 bg-slate-900 rounded-lg text-emerald-400 mono text-[11px] space-y-2">
+            <p class="text-slate-400">// 1. tc4-actions (PR #310): Emite respuesta con grano fino</p>
+            <p>{ "execution_task_id": "...", "item_id": "SKU_780123", "batch_id": "BATCH_99", "tc2_origin_type": "INSTOCK" }</p>
+            <p class="text-slate-400">// 2. tc4-tasks-event-collector (PR #61): Persiste en BigQuery</p>
+            <p>INSERT INTO task_answers (item_id, batch_id, tc2_origin_type, created_at) ...</p>
+            <p class="text-slate-400">// 3. tc4-data-pipeline (PR #77): Cruce analítico puro</p>
+            <p>SELECT a.*, d.algorithm_score FROM fct_algorithm_answer a JOIN fct_algorithm_decision d USING (item_id, batch_id)</p>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Con este circuito cerrado, el equipo de Machine Learning ahora tiene el <strong>100% de trazabilidad para contrastar predicciones vs. respuestas de sala</strong>.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-900 text-sm border-b border-slate-100 pb-2">Blindaje de la Capa Semántica</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            El PR #77 en <code class="mono text-[11px]">tc4-data-pipeline</code> y el PR #375 en <code class="mono text-[11px]">tc4-execution-configuration-service</code> implementan la solución canónica:
+          </p>
+          <ul class="text-xs text-slate-700 space-y-2.5">
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Campo <code class="mono text-[11px]">tc2_origin_type</code>:</strong> Todo tipo nuevo de Nova viaja etiquetado con su homólogo de tc2.
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Tabla <code class="mono text-[11px]">mediciones_equivalencia_tc2_descartes</code>:</strong> Mapea bidireccionalmente los nombres hacia <code class="mono text-[11px]">INSTOCK</code>, <code class="mono text-[11px]">AJUSTE_INVENTARIO</code> y <code class="mono text-[11px]">VENTA_0</code>.
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Continuidad en Looker / PowerBI:</strong> Las consultas históricas con <code class="mono text-[11px]">WHERE tipo = 'INSTOCK'</code> no colapsan a 0 y preservan las series temporales de 365 días.
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: SECUENCIA DE DESPLIEGUE & PENDIENTES -->
+    <!-- ========================================== -->
+    <section id="tab-deploy" class="tab-content hidden space-y-6">
+
+      <div class="border-b border-slate-200 pb-4">
+        <h2 class="text-xl font-bold text-slate-900">Secuencia de Fusión y Backlog Restante</h2>
+        <p class="text-sm text-slate-500 mt-1">Cómo desplegar estos 9 PRs de forma segura y qué construir en la fase inmediata siguiente</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Deploy Sequence -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+            <span>🚀</span> Orden Estricto de Fusión Documentado en los PRs
+          </h3>
+          <ol class="text-xs text-slate-700 space-y-3 list-decimal list-inside">
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Paso 1: Contratos Compartidos</strong><br>
+              <span class="text-slate-500">Contrato vendorizado <code class="mono text-[10px]">tc4-execution-contracts@caa7f00</code> en todos los servicios.</span>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Paso 2: Permisos IAM & CFG</strong><br>
+              <span class="text-slate-500">Fusionar <code class="mono text-[10px]">tc4-iam #800</code> y <code class="mono text-[10px]">tc4-execution-configuration-service #375</code>. Aplicar políticas de Istio en infra.</span>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Paso 3: Núcleo de Entrega (Actions, Runtime, Task-Service)</strong><br>
+              <span class="text-slate-500">Fusionar <code class="mono text-[10px]">tc4-actions #310</code>, <code class="mono text-[10px]">tc4-runtime #131</code> y <code class="mono text-[10px]">tc4-execution-task-service #241</code> juntos sin lotes activos.</span>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Paso 4: Ingesta de Algoritmo & Enrolamiento</strong><br>
+              <span class="text-slate-500">Fusionar <code class="mono text-[10px]">tc4-execution-algorithm-service #29</code> y <code class="mono text-[10px]">tc4-visit-plans-service #53</code>.</span>
+            </li>
+            <li class="p-2.5 bg-slate-50 rounded-lg border border-slate-200">
+              <strong>Paso 5: Pipeline Analítico</strong><br>
+              <span class="text-slate-500">Fusionar <code class="mono text-[10px]">tc4-tasks-event-collector #61</code> y <code class="mono text-[10px]">tc4-data-pipeline #77</code>.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Remaining Tasks -->
+        <div class="bg-white p-6 rounded-xl border border-rose-200 shadow-sm space-y-4">
+          <h3 class="font-bold text-rose-900 text-sm flex items-center gap-2">
+            <span>🛠️</span> Los 7 Tickets Complementarios a Programar
+          </h3>
+          <p class="text-xs text-slate-600">Para blindar la operación en sala antes del apagado de tc2:</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-2 bg-rose-50 rounded border border-rose-200"><strong>1. Check-in Offline en Avro:</strong> Deserializar <code class="mono text-[10px]">checkInOutData</code> en tc4-actions.</div>
+            <div class="p-2 bg-rose-50 rounded border border-rose-200"><strong>2. Auto-reparación GPS:</strong> Rescatar lat/lon en 0 desde respuestas de productos.</div>
+            <div class="p-2 bg-rose-50 rounded border border-rose-200"><strong>3. Poda Conveniencia:</strong> Limitar a 8 alertas en tiendas de formato pequeño.</div>
+            <div class="p-2 bg-rose-50 rounded border border-rose-200"><strong>4. Colisión Promociones:</strong> Suprimir presencia si el SKU tiene promo pactada.</div>
+            <div class="p-2 bg-rose-50 rounded border border-rose-200"><strong>5. Modo Bomberazo:</strong> Interrupción interactiva bloqueante en TaskList.tsx.</div>
+            <div class="p-2 bg-rose-50 rounded border border-rose-200"><strong>6. Recorrido de Muebles:</strong> Orden físico de tienda en el mobile adapter.</div>
+            <div class="p-2 bg-rose-50 rounded border border-rose-200"><strong>7. Mapeo de Íconos:</strong> Evitar caída a DefaultV1 en mobile para DESABASTO.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white');
+        btn.classList.add('text-slate-300');
+      });
+
+      document.getElementById(tabId).classList.remove('hidden');
+      const activeBtn = document.getElementById('btn-' + tabId);
+      activeBtn.classList.remove('text-slate-300');
+      activeBtn.classList.add('bg-indigo-600', 'text-white');
+    }
+
+    // Chart.js initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      const ctx = document.getElementById('kpiDoughnutChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Resueltos al 100%', 'Parcialmente Resueltos', 'Siguen Abiertos'],
+          datasets: [{
+            data: [5, 3, 7],
+            backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          cutout: '70%'
+        }
+      });
+    });
+  </script>
+</body>
+</html>
